@@ -134,12 +134,12 @@
 
     protected override void OnInitialized()
     {
-        // A híbrida é o padrão; sem credenciais de embedding ela nasce desabilitada, então cai na
-        // primeira que estiver disponível para o select não começar travado.
+        // O cosseno é o padrão, como na Api; sem credenciais de embedding ele nasce desabilitado, então
+        // cai na primeira que estiver disponível para o select não começar travado.
         nomeEstrategia = ServicoGeracao.Estrategias[0].Nome;
         foreach (IEstrategiaBusca estrategia in ServicoGeracao.Estrategias)
         {
-            if (estrategia.Nome == "rrf" && estrategia.IsDisponivel)
+            if (estrategia.Nome == "cosseno" && estrategia.IsDisponivel)
             {
                 nomeEstrategia = estrategia.Nome;
                 return;

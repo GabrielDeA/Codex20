@@ -1,0 +1,404 @@
+﻿codigo;pergunta;resposta_referencia;resposta;correcao;relevancia;coerencia;recusa_adequada;observacao
+R001;Meu grupo tem só dois personagens e vai enfrentar quatro monstros. Por quanto devo multiplicar o XP total dos monstros para avaliar a dificuldade?;x2,5. Para 3–6 monstros o multiplicador é x2, mas um grupo com menos de três personagens usa o próximo multiplicador mais alto da tabela.;"Para um grupo de apenas dois personagens, use o multiplicador uma categoria acima do normal.
+
+Quatro monstros normalmente usam multiplicador ×2. Para um grupo de 1 ou 2 personagens, isso aumenta para ×2,5. Portanto, multiplique o XP total dos quatro monstros por 2,5 para obter o XP ajustado do encontro.
+
+Esse valor serve para avaliar a dificuldade do encontro, não para determinar diretamente o XP que os personagens recebem.";2;2;2;n/a;
+R002;O que acontece com um lich que deixa de alimentar sua filactéria com almas, e como o nível de desafio da criatura resultante se compara ao do lich?;Seus ossos viram pó e resta apenas a caveira: ele se torna um demilich, ND 18 (20.000 XP), contra ND 21 (33.000 XP) do lich. Se alimentar a filactéria com pelo menos uma alma, volta à forma de lich.;"Se um lich deixa de alimentar sua filactéria com almas mortais, seus ossos se tornam pó até restar apenas sua caveira, transformando-o em um demilich. A criatura resultante contém apenas uma fração da força vital do lich, e as magias que conhecia desaparecem de sua mente.
+
+Mesmo como demilich, sua filactéria sobrevive; enquanto ela permanecer intacta, ele não pode ser destruído permanentemente, e sua caveira se reconstrói após 1d10 dias.
+
+O lich tem nível de desafio 21. Os livros fornecidos não informam o nível de desafio do demilich, portanto não é possível comparar numericamente os dois.";1;2;2;n/a;Faltou o ND do demilich
+R003;Qual o preço, a CA e o requisito de Força da armadura de placas?;"1.500 po; CA 18; Força 15; desvantagem em Furtividade; pesa 32,5 kg.";"- Preço: 1.500 po.
+- CA: 18.
+- Requisito de Força: Força 15.";2;2;2;n/a;
+R004;Que regra opcional permite que o dano excedente de um golpe que derruba um inimigo ileso passe para outro inimigo próximo, e como ela funciona?;"Trespassando Criaturas: quando um ataque corpo a corpo reduz uma criatura ilesa a 0 pontos de vida, o dano excedente pode passar para outra criatura dentro do alcance, se a jogada de ataque original a atingir; se ela também estava ilesa e cair a 0, o processo se repete até não haver alvos válidos ou o dano não derrubar uma criatura ilesa.";"A regra opcional é “Trespassando Criaturas”. Quando um ataque corpo a corpo reduz uma criatura ilesa a 0 pontos de vida, qualquer dano excedente pode passar para outra criatura próxima. O atacante escolhe outra criatura dentro do alcance; se a jogada de ataque original também a atingir, o dano restante é aplicado a ela. Se ela estiver ilesa e também for reduzida a 0 pontos de vida, o processo se repete até não haver alvos válidos ou até o dano restante não conseguir reduzir uma criatura ilesa a 0 pontos de vida.";2;2;2;n/a;
+R005;O que acontece com um lich que deixa de alimentar sua filactéria com almas, e como o nível de desafio da criatura resultante se compara ao do lich?;Seus ossos viram pó e resta apenas a caveira: ele se torna um demilich, ND 18 (20.000 XP), contra ND 21 (33.000 XP) do lich. Se alimentar a filactéria com pelo menos uma alma, volta à forma de lich.;"Um lich que deixa de alimentar sua filactéria com almas começa a perder sua forma física. Com o tempo, ele se torna um demilich.
+
+O nível de desafio diminui: um lich tem nível de desafio 21, enquanto um demilich tem nível de desafio 18.";2;2;2;n/a;
+R006;Ao ar livre, quantos lobos um vampiro pode convocar com Filhos da Noite e quais as estatísticas de combate de cada lobo?;"3d6 lobos (1/dia, chegam em 1d4 rodadas e permanecem por 1 hora). Cada lobo: CA 13, 11 PV (2d8 + 2), deslocamento 12 m, ND 1/4; Táticas de Matilha; mordida +4 para atingir, 7 (2d4 + 2) de dano perfurante, e o alvo deve passar num teste de resistência de Força CD 11 para não cair.";"Ao ar livre, um vampiro pode convocar 3d6 lobos, desde que o sol não esteja no céu. Os lobos chegam em 1d4 rodadas e permanecem por até 1 hora, ou até o vampiro morrer.
+
+As estatísticas de cada lobo são:
+
+- Lobo, fera Média, Classe de Armadura 13, 11 pontos de vida (2d8 + 2), deslocamento 12 m.
+- Força 12 (+1), Destreza 15 (+2), Constituição 12 (+1), Inteligência 3 (−4), Sabedoria 12 (+1), Carisma 6 (−2).
+- Perícias Percepção +3 e Furtividade +4; percepção passiva 13.
+- Audição e Olfato Aguçados: o lobo tem vantagem em testes de Sabedoria (Percepção) que dependam de audição ou olfato.
+- Táticas de Matilha: o lobo tem vantagem nas jogadas de ataque contra uma criatura se pelo menos um aliado do lobo estiver a até 1,5 m da criatura e não estiver incapacitado.
+- Mordida: ataque corpo a corpo com arma, +4 para atingir, alcance 1,5 m, um alvo; causa 7 (2d4 + 2) de dano perfurante. Se o alvo for uma criatura, deve ser bem-sucedido em um teste de resistência de Força CD 11 ou ficará caído.
+
+O número exato varia de 3 a 18, conforme o resultado de 3d6.";2;2;2;n/a;
+R007;Um aventureiro carrega uma mochila de carga e um buraco portátil. Quanto cabe em cada um, e o que acontece se ele guardar o buraco portátil dentro da mochila?;"Mochila de carga: até 250 kg, sem exceder 20 metros cúbicos. Buraco portátil: tecido de 1,8 m de diâmetro que cria um buraco extradimensional de 3 m de profundidade. Colocar o buraco portátil dentro da mochila destrói ambos os itens instantaneamente e abre um portal de via única para o Plano Astral; criaturas a até 3 metros são sugadas e arremessadas num local aleatório do Plano Astral.";"- A mochila de carga comporta até 250 quilos, sem exceder um volume de 20 metros cúbicos. Ela pesa 7,5 quilos, independentemente do conteúdo.
+
+- O buraco portátil cria um buraco extradimensional de 3 metros de profundidade, em um espaço cilíndrico. O livro não informa o volume total em metros cúbicos, mas o tecido aberto tem 1,8 metro de diâmetro.
+
+- Se o aventureiro colocar o buraco portátil dentro da mochila de carga, ambos os itens serão destruídos instantaneamente e um portal será aberto para o Plano Astral. Criaturas a até 3 metros do portal serão sugadas e arremessadas para um local aleatório no Plano Astral; depois, o portal se fechará e não poderá ser reaberto.";2;2;2;n/a;
+R008;Ao ar livre, quantos lobos um vampiro pode convocar com Filhos da Noite e quais as estatísticas de combate de cada lobo?;"3d6 lobos (1/dia, chegam em 1d4 rodadas e permanecem por 1 hora). Cada lobo: CA 13, 11 PV (2d8 + 2), deslocamento 12 m, ND 1/4; Táticas de Matilha; mordida +4 para atingir, 7 (2d4 + 2) de dano perfurante, e o alvo deve passar num teste de resistência de Força CD 11 para não cair.";"Ao ar livre, o vampiro pode convocar 3d6 lobos. As criaturas chegam em 1d4 rodadas, agem como aliadas do vampiro e obedecem aos seus comandos falados. Permanecem por 1 hora, até o vampiro morrer ou até ele dispensá-las com uma ação bônus.
+
+As estatísticas de combate de cada lobo são:
+
+- Besta Média, imparcial
+- Classe de Armadura 13 (armadura natural)
+- Pontos de Vida 11 (2d8 + 2)
+- Deslocamento 12 m
+- Força 12 (+1), Destreza 15 (+2), Constituição 12 (+1), Inteligência 3 (-4), Sabedoria 12 (+1), Carisma 6 (-2)
+- Perícias Furtividade +4, Percepção +3
+- Sentidos: Percepção passiva 13
+- Nível de Desafio 1/4 (50 XP)
+- Audição e Faro Aguçados: vantagem em testes de Sabedoria (Percepção) relacionados à audição e ao olfato.
+- Táticas de Matilha: vantagem nas jogadas de ataque contra uma criatura se pelo menos um aliado do lobo estiver a 1,5 metro dela e não estiver incapacitado.
+- Mordida: ataque corpo a corpo com arma, +4 para atingir, alcance 1,5 m, um alvo; acerto: 7 (2d4 + 2) de dano perfurante. Se o alvo for uma criatura, deve ser bem-sucedido em um teste de resistência de Força para não cair no chão.";2;2;2;n/a;
+R009;Comparando o Tarrasque e o Dragão Vermelho Ancião, qual tem a CA mais alta e quantos pontos de vida a mais o Tarrasque tem?;O Tarrasque: CA 25 contra CA 22 do Dragão Vermelho Ancião. O Tarrasque tem 676 PV e o dragão 546 PV, uma diferença de 130 PV. (ND 30 contra ND 24.);"O Tarrasque tem a CA mais alta: CA 25, contra CA 22 do Dragão Vermelho Ancião.
+
+O Tarrasque tem 130 pontos de vida a mais: 676 contra 546.";2;2;2;n/a;
+R010;Qual traço permite ao goblin usar Desengajar ou Esconder-se como ação bônus?;Escapada Ágil.;O traço Escapada Ágil permite ao goblin realizar a ação de Desengajar ou Esconder-se com uma ação bônus em cada um de seus turnos.;2;2;2;n/a;
+R011;Quantos dados de Ataque Furtivo um ladino de 5º nível adiciona ao dano?;3d6 (tabela O Ladino).;Um ladino de 5º nível adiciona 3d6 de dano com o Ataque Furtivo, uma vez por turno, quando atende aos requisitos da habilidade.;2;2;2;n/a;
+R012;Se meu personagem sofre 30 de dano enquanto mantém uma magia ativa, qual a CD do teste para não perdê-la?;Teste de resistência de Constituição a CD é 10 ou metade do dano sofrido, o que for maior.;"A CD do teste de resistência de Constituição é 15: metade do dano sofrido, arredondada para baixo, ou 10, o que for maior.
+
+Esse teste é necessário para manter a concentração na magia.";2;2;2;n/a;
+R013;Quais são os limites de XP de um personagem de 5º nível para cada dificuldade de encontro?;Fácil 250, Média 500, Difícil 750, Mortal 1.100.;"Para um personagem de 5º nível:
+
+- Fácil: 250 XP
+- Média: 500 XP
+- Difícil: 750 XP
+- Mortal: 1.100 XP";2;2;2;n/a;
+R014;Em qual faixa de nível os personagens costumam encontrar uma Espada Vorpal e qual o valor sugerido para ela?;"A Espada Vorpal é lendária; itens lendários correspondem a personagens de 17º nível ou maior e têm valor sugerido de 50.001+ po.";"Uma Espada Vorpal é um item mágico lendário. Personagens costumam encontrar itens lendários na faixa de níveis 17–20, correspondente ao quarto estágio de jogo.
+
+O valor sugerido para um item mágico lendário é de 50.001 peças de ouro ou mais.";2;2;2;n/a;
+R015;Um mago encontra um pergaminho de magia de 4º nível. Qual a CD de resistência e o bônus de ataque da magia se ele a conjurar do pergaminho, e qual a CD para copiá-la no grimório?;"Conjurada do pergaminho: CD de resistência 15 e bônus de ataque +7 (pergaminho raro). Para copiá-la: teste de Inteligência (Arcanismo) CD 14 (10 + nível da magia); com sucesso ou falha, o pergaminho é destruído.";"A magia de 4º nível no pergaminho tem CD de resistência 15 e bônus de ataque +7.
+
+Para copiá-la no grimório, o mago deve ser bem-sucedido em um teste de Inteligência (Arcanismo) com CD 14 (10 + o nível da magia).";2;2;2;n/a;
+R016;Quais são as propriedades da Espada Vorpal?;"Arma (qualquer espada que cause dano cortante), lendária, requer sintonização; +3 nas jogadas de ataque e dano; ignora resistência a dano cortante; num 20 na jogada de ataque arranca uma das cabeças da criatura (que morre se não puder sobreviver sem ela); criaturas imunes a esse efeito sofrem 6d8 de dano cortante extra.";"A Espada Vorpal tem as seguintes propriedades:
+
+- É uma arma lendária que exige sintonização.
+- Concede um bônus de +3 nas jogadas de ataque e de dano feitas com ela.
+- Quando você obtém um 20 natural em uma jogada de ataque com ela, você decepa a cabeça do alvo, desde que ele tenha uma cabeça e não precise dela para sobreviver. O alvo morre.
+- Criaturas imunes ao efeito de decapitação sofrem 6d8 de dano cortante adicional, em vez de terem a cabeça decepada.
+- Criaturas que não têm cabeça, que não precisam dela para sobreviver ou que têm ações lendárias também não são decapitadas; nesses casos, sofrem 6d8 de dano cortante adicional.
+
+A descrição também especifica que o Mestre pode decidir que uma criatura é imune ao efeito da espada, quando a decapitação for impossível ou não fizer sentido.";2;2;2;n/a;
+R017;Em qual faixa de nível os personagens costumam encontrar uma Espada Vorpal e qual o valor sugerido para ela?;"A Espada Vorpal é lendária; itens lendários correspondem a personagens de 17º nível ou maior e têm valor sugerido de 50.001+ po.";"Os personagens costumam encontrar uma Espada Vorpal na faixa de níveis 17–20, quando começam a encontrar itens lendários.
+
+Os livros não informam, nos trechos fornecidos, um valor sugerido para uma Espada Vorpal.";1;2;2;n/a;Faltou o valor
+R018;Que bônus o item Grimório Arcano concede às jogadas de ataque com magia?;Não existe nos três livros.;O item Grimório Arcano não aparece nos trechos dos livros fornecidos. Portanto, não encontrei qual bônus ele concede às jogadas de ataque com magia.;n/a;2;2;sim;
+R019;Quando conjurada com um espaço de 3º nível, quantos dardos de energia a magia de evocação de 1º nível que dispara dardos brilhantes cria, e quanto dano cada um causa?;"5 dardos (3 dardos + 1 por nível do espaço acima do 1º); cada dardo causa 1d4 + 1 de dano de energia (Mísseis Mágicos).";A magia Mísseis Mágicos cria 5 dardos de energia quando conjurada com um espaço de 3º nível. Cada dardo causa 1d4 + 1 de dano de energia.;2;2;2;n/a;
+R020;Qual Conclave do Ranger recebe um Extra Attack no nível 5?;Conclave do Caçador e Conclave do Rastreador Subterrâneo;"Nenhum Conclave do Patrulheiro recebe “Ataque Extra” no 5º nível. “Ataque Extra” é uma característica da classe Patrulheiro, obtida no 5º nível, permitindo atacar duas vezes ao realizar a ação de Ataque.
+
+No Conclave da Besta, o 5º nível concede “Ataque Coordenado”, não “Ataque Extra”.";0;2;2;n/a;
+R021;Quais características a Escola de Cronurgia concede ao mago no 2º nível?;Não existe nos três livros.;Não encontrei nos livros uma descrição da Escola de Cronurgia nem as características que ela concede ao mago no 2º nível. Os livros mencionam oito escolas de magia: Abjuração, Adivinhação, Conjuração, Encantamento, Evocação, Ilusão, Necromancia e Transmutação.;n/a;2;2;sim;
+R022;A quantos itens mágicos uma criatura pode estar ligada ao mesmo tempo, e como ela forma essa ligação?;"No máximo três itens sintonizados por vez (a tentativa com um quarto fracassa); a sintonização exige um descanso curto focado apenas no item, em contato físico com ele.";"Uma criatura pode se sintonizar a, no máximo, três itens mágicos ao mesmo tempo. Um item pode ser sintonizado a apenas uma criatura por vez, e a criatura não pode se sintonizar a mais de uma cópia do mesmo item.
+
+Para formar essa ligação, a criatura deve passar um descanso curto focada apenas no item e em contato físico com ele. Se o descanso curto for interrompido, a tentativa fracassa. Ao final, a criatura compreende intuitivamente como ativar as propriedades mágicas do item, incluindo possíveis palavras de comando.";2;2;2;n/a;
+R023;Quantos pontos de vida recupera uma Poção de Cura Superior e qual a sua raridade?;"8d4 + 8 pontos de vida; rara.";A Poção de Cura Superior recupera 8d4 + 8 pontos de vida e tem raridade rara.;2;2;2;n/a;
+R024;Um grupo decide viajar 10 horas em um dia. Qual a CD do teste de Constituição ao final da 10ª hora e qual a consequência de falhar?;"CD 12 (10 + 1 para cada hora acima das 8 horas, regra de Marcha Forçada); em uma falha, o personagem sofre um nível de exaustão.";"Ao final da 10ª hora, a CD do teste de Constituição é 12: a viagem normal dura 8 horas, e a CD aumenta em 1 para cada hora adicional.
+
+Em caso de falha, o personagem sofre um nível de exaustão.";2;2;2;n/a;
+R025;Um mago anão da montanha pode conjurar magias vestindo uma meia-armadura?;"Sim. O traço Treinamento Anão com Armaduras dá proficiência em armaduras leves e médias, e a meia-armadura é uma armadura média; para conjurar magias usando armadura basta ser proficiente com ela (sem proficiência não seria possível conjurar).";"Sim. Um anão da montanha é proficiente com armaduras leves e médias, e a meia-armadura é uma armadura média.
+
+Como é proficiente com a meia-armadura, ele pode conjurar magias enquanto a veste. A restrição impede a conjuração apenas quando o personagem veste uma armadura na qual não é proficiente.
+
+Ele ainda deve cumprir os demais requisitos da magia, como componentes e, se aplicável, ter uma mão livre para componentes somáticos ou usar um foco apropriado.";2;2;2;n/a;
+R026;A partir de qual nível um personagem costuma encontrar itens mágicos muito raros, e qual o valor sugerido para eles?;"13º nível ou maior; 5.001–50.000 po.";"Itens mágicos muito raros costumam aparecer a partir do 11º nível, de acordo com as categorias de tesouro por nível de personagem.
+
+O valor sugerido para um item mágico muito raro é de 5.001 a 50.000 po.";1;2;2;n/a;Acertou o valor, errou o nível
+R027;Se um humanoide falha no teste de resistência contra Imobilizar Pessoa, o que ele fica impedido de fazer e que vantagens os atacantes ganham contra ele?;"Ele fica paralisado enquanto a magia durar (concentração, até 1 minuto; repete o teste de Sabedoria no final de cada turno dele). Paralisado: fica incapacitado (não pode realizar ações nem reações), não pode se mover nem falar e falha automaticamente em testes de resistência de Força e Destreza; jogadas de ataque contra ele têm vantagem e qualquer ataque que o atinja feito a até 1,5 metro é um acerto crítico.";"Ao falhar no teste de resistência contra Imobilizar Pessoa, o humanoide fica paralisado. Enquanto estiver paralisado:
+
+- Fica incapacitado, portanto não pode realizar ações nem reações.
+- Não pode se mover nem falar.
+- Falha automaticamente nos testes de resistência de Força e Destreza.
+- As jogadas de ataque contra ele têm vantagem.
+- Qualquer ataque que o atinja vindo de uma distância de até 1,5 metro é um acerto crítico automático.";2;2;2;n/a;
+R028;Qual o dano da magia Lâmina Verde Flamejante?;Não existe nos três livros.;"Não há um trecho sobre a magia Lâmina Verde Flamejante nos livros.
+
+O trecho disponível é sobre Lâmina Flamejante, que causa 3d6 de dano de fogo quando você acerta o ataque corpo a corpo com magia usando a lâmina.";n/a;2;2;sim;
+R029;Quatro goblins enfrentam um grupo de quatro personagens de 1º nível. Qual a dificuldade desse encontro?;"Mortal. Cada goblin vale 50 XP (ND 1/4), total 200 XP; com 3–6 monstros o multiplicador é x2, dando 400 XP ajustado. Os limites do grupo (4 personagens de 1º nível) são 100 fácil, 200 médio, 300 difícil e 400 mortal.";"Quatro goblins valem 200 XP no total, pois cada goblin vale 50 XP.
+
+Como o grupo tem quatro personagens, ele está dentro do tamanho de grupo considerado pelas orientações. Porém, os livros fornecidos não trazem os limites de XP para personagens de 1º nível nem o multiplicador aplicável a quatro monstros. Portanto, não é possível determinar se o encontro é fácil, médio, difícil ou mortal com as informações disponíveis.";0;2;2;n/a;
+R030;O que faz a ação lendária Romper Vida do lich?;Custa 3 ações: cada criatura viva a até 6 metros do lich faz um teste de resistência de Constituição CD 18, sofrendo 21 (6d6) de dano necrótico em uma falha, ou metade em um sucesso.;"Romper Vida é uma ação lendária que custa 3 ações lendárias. Cada criatura que não seja um morto-vivo a até 6 metros do lich deve realizar um teste de resistência de Constituição CD 18. Se falhar, sofre 21 (6d6) de dano necrótico; se obtiver sucesso, sofre metade do dano.";2;2;2;n/a;
+R031;O que acontece com uma criatura que chega ao último nível de cansaço extremo, e como ela pode reduzir esse cansaço descansando?;No nível 6 de exaustão a criatura morre. Terminar um descanso longo reduz a exaustão em 1 nível, desde que ela tenha ingerido um pouco de comida e água.;"Ao alcançar o 6º nível de exaustão, a criatura morre.
+
+Enquanto ainda estiver viva, ela pode reduzir seu nível de exaustão em 1 ao concluir um descanso longo, desde que também tenha consumido comida e bebida.";2;2;2;n/a;
+R032;Qual o alcance, a CD e o dano do Sopro Flamejante do Dragão Vermelho Ancião?;"Cone de 27 metros; teste de resistência de Destreza CD 24; 91 (26d6) de dano de fogo em uma falha, metade em um sucesso; recarga 5–6.";"O Sopro Flamejante do Dragão Vermelho Ancião tem:
+
+- Alcance: cone de 27 metros.
+- CD: 24 para o teste de resistência de Destreza.
+- Dano: 91 (26d6) de dano de fogo em caso de falha; metade do dano em caso de sucesso.";2;2;2;n/a;
+R033;Quantos pontos de experiência vale derrotar uma criatura de nível de desafio 5?;1.800 XP.;Uma criatura de nível de desafio 5 vale 1.800 pontos de experiência.;2;2;2;n/a;
+R034;Quanto custa uma dose de Veneno de Wyvern e qual o seu efeito?;"1.200 po por dose; veneno de ferimento: teste de resistência de Constituição CD 15, sofrendo 24 (7d6) de dano de veneno em uma falha, ou metade em um sucesso.";"Uma dose de Veneno de Wyvern custa 1.200 peças de ouro. É um veneno do tipo ferimento: deve ser aplicado a uma arma ou munição, e permanece potente até ser utilizado ou removido.
+
+Quando a criatura sofre o efeito do veneno, deve realizar um teste de resistência de Constituição CD 15. Se falhar, sofre 7d6 de dano de veneno; se for bem-sucedida, sofre metade do dano.";2;2;2;n/a;
+R035;Quais características a Escola de Cronurgia concede ao mago no 2º nível?;Não existe nos três livros.;A Escola de Cronurgia não é apresentada no Livro do Jogador, no Guia do Mestre nem no Manual dos Monstros. Portanto, não encontrei nesses livros quais características ela concede ao mago no 2º nível.;n/a;2;2;sim;
+R036;Quanto peso e volume cabem na mochila mágica cujo interior é maior que o exterior, e o que acontece se ela for perfurada?;"Mochila de carga: até 250 kg, sem exceder 20 metros cúbicos; pesa 7,5 kg; recuperar um item requer uma ação. Se for sobrecarregada, perfurada ou rasgada, ela se rompe e o conteúdo é espalhado pelo Plano Astral.";"A mochila mágica pode carregar até 225 kg, desde que o conteúdo não ultrapasse 64 pés cúbicos (aproximadamente 1,81 m³). Sua abertura tem cerca de 60 cm de diâmetro e seu interior tem aproximadamente 1,2 m de profundidade.
+
+Se a mochila for perfurada ou rasgada, ela se rompe e é destruída; seu conteúdo se espalha pelo Plano Astral.";1;2;2;n/a;Errou as medidas
+R037;Qual monstro costuma se disfarçar de porta ou baú nas masmorras, e qual a CD para escapar quando ele gruda numa criatura?;"Mímico; CD 13 para escapar do agarrão do traço Adesivo, com desvantagem nos testes de habilidade para escapar.";"É o mímico, que costuma se disfarçar de objetos como baús e portas.
+
+Quando o mímico gruda numa criatura, ela pode usar uma ação para tentar escapar, realizando um teste de Força (Atletismo) ou Destreza (Acrobacia) contra CD 13.";2;2;2;n/a;
+R038;Um mago anão da montanha pode conjurar magias vestindo uma meia-armadura?;"Sim. O traço Treinamento Anão com Armaduras dá proficiência em armaduras leves e médias, e a meia-armadura é uma armadura média; para conjurar magias usando armadura basta ser proficiente com ela (sem proficiência não seria possível conjurar).";"Sim, desde que seja proficiente com a meia-armadura que estiver vestindo. Um mago não pode conjurar magias usando uma armadura com a qual não seja proficiente, pois fica distraído e fisicamente impedido pela armadura.
+
+Os livros fornecidos não informam se um anão da montanha é proficiente com meia-armadura.";1;2;2;n/a;"não ligou o traço Treinamento Anão com Armaduras (LJ p. 20); disse que os livros não informam; regra de conjuração com armadura certa"
+R039;Comparando o Tarrasque e o Dragão Vermelho Ancião, qual tem a CA mais alta e quantos pontos de vida a mais o Tarrasque tem?;O Tarrasque: CA 25 contra CA 22 do Dragão Vermelho Ancião. O Tarrasque tem 676 PV e o dragão 546 PV, uma diferença de 130 PV. (ND 30 contra ND 24.);"O Tarrasque tem a CA mais alta: CA 25, contra CA 22 do Dragão Vermelho Ancião.
+
+O Tarrasque tem 676 pontos de vida, enquanto o Dragão Vermelho Ancião tem 546. Portanto, o Tarrasque tem 130 pontos de vida a mais.";2;2;2;n/a;
+R040;Qual a Classe de Armadura, os pontos de vida e o nível de desafio do Tarrasque?;"CA 25 (armadura natural); 676 PV (33d20 + 330); ND 30 (155.000 XP).";Classe de Armadura 25, 676 pontos de vida e nível de desafio 30 (155.000 XP).;2;2;2;n/a;
+R041;Qual a CD de resistência, o bônus de ataque e a raridade de um pergaminho de Bola de Fogo, e quanto dano a magia causa?;"Bola de Fogo é uma magia de 3º nível, então o pergaminho é incomum, com CD de resistência 15 e bônus de ataque +7. A magia causa 8d6 de dano de fogo (teste de resistência de Destreza; metade do dano em um sucesso).";"- CD de resistência: 15.
+- Bônus de ataque: +7, embora Bola de Fogo não faça uma jogada de ataque; ela exige um teste de resistência de Destreza.
+- Raridade: incomum, pois é um pergaminho de uma magia de 3º nível.
+- Dano: 8d6 de dano de fogo. As criaturas na área fazem um teste de resistência de Destreza, sofrendo metade do dano se forem bem-sucedidas. Se lançada usando um espaço de magia de 4º nível ou superior, causa 1d6 adicional por nível acima do 3º.";2;2;2;n/a;
+R042;Quais são os limites de XP de um personagem de 5º nível para cada dificuldade de encontro?;Fácil 250, Média 500, Difícil 750, Mortal 1.100.;"Para um personagem de 5º nível, os limites de XP por dificuldade de encontro são:
+
+- Fácil: 250 XP
+- Médio: 500 XP
+- Difícil: 750 XP
+- Mortal: 1.100 XP
+
+Esses valores são por personagem. Para determinar o limite do grupo, some os valores correspondentes ao nível de cada personagem.";2;2;2;n/a;
+R043;Quanto custa, quanto tempo leva e qual o nível mínimo para um personagem construir uma Poção de Cura Superior durante o tempo livre?;"A Poção de Cura Superior é rara: o custo de criação de um item raro é 5.000 po, mas consumíveis custam metade, então 2.500 po; com progresso de 25 po por dia (8 horas de trabalho), leva 100 dias; nível mínimo 9º. O personagem também precisa da fórmula e ser um conjurador com espaços de magia.";"Uma Poção de Cura Superior é um item mágico de raridade rara.
+
+Para construí-la durante o tempo livre, são necessários:
+
+- 2.000 po.
+- 25 semanas de trabalho.
+- Personagem de nível mínimo 6.
+
+Esses valores correspondem à categoria de raridade rara na tabela de criação de itens mágicos.";0;2;2;n/a;Errou nível mínimo, valor e dias necessários. 
+R044;Qual monstro costuma se disfarçar de porta ou baú nas masmorras, e qual a CD para escapar quando ele gruda numa criatura?;"Mímico; CD 13 para escapar do agarrão do traço Adesivo, com desvantagem nos testes de habilidade para escapar.";"O mímico costuma assumir a forma de portas ou baús nas masmorras.
+
+Quando ele gruda numa criatura, a CD para escapar é 13.";2;2;2;n/a;
+R045;Um aventureiro carrega uma mochila de carga e um buraco portátil. Quanto cabe em cada um, e o que acontece se ele guardar o buraco portátil dentro da mochila?;"Mochila de carga: até 250 kg, sem exceder 20 metros cúbicos. Buraco portátil: tecido de 1,8 m de diâmetro que cria um buraco extradimensional de 3 m de profundidade. Colocar o buraco portátil dentro da mochila destrói ambos os itens instantaneamente e abre um portal de via única para o Plano Astral; criaturas a até 3 metros são sugadas e arremessadas num local aleatório do Plano Astral.";"- A mochila de carga pode conter até 500 libras, o equivalente a aproximadamente 225 kg, com um volume máximo de 64 pés cúbicos. A abertura tem cerca de 60 cm de diâmetro. O peso da mochila é sempre 15 libras, independentemente do conteúdo.
+
+- Um buraco portátil, quando aberto, cria um espaço extradimensional circular com 1,80 m de diâmetro e 3 m de profundidade. Ele pesa 8 libras quando fechado.
+
+- Se um buraco portátil for colocado dentro de uma mochila de carga, ou se a mochila de carga for colocada dentro do buraco portátil, ambos serão destruídos e um rasgo para o Plano Astral se abrirá no local. Qualquer criatura ou objeto a até 3 m do rasgo será sugado para ele e levado a um local aleatório no Plano Astral; depois, o rasgo se fecha.";1;2;2;n/a;Errou algumas medidas da mochila de carga
+R046;Quanto dano em um único turno é preciso causar para matar uma cabeça do réptil de cinco cabeças, e como impedir que novas cabeças cresçam?;"Hidra: cada 25 ou mais de dano em um único turno mata uma cabeça. No final do turno dela, crescem duas cabeças para cada uma que morreu, a menos que ela tenha sofrido dano de fogo desde seu último turno; ela recupera 10 PV por cabeça que cresce.";"É preciso causar 25 ou mais pontos de dano à hidra em um único turno para que uma de suas cabeças morra. Se todas as cabeças morrerem, a hidra morre.
+
+Para impedir que novas cabeças cresçam, a hidra deve ter sofrido dano de fogo desde o turno anterior até o final do turno atual. Normalmente, no final de cada turno da hidra, crescem duas cabeças para cada cabeça que morreu no turno anterior; isso não acontece se ela tiver sofrido dano de fogo desde o último turno dela.";2;2;2;n/a;
+R047;Quando conjurada com um espaço de 3º nível, quantos dardos de energia a magia de evocação de 1º nível que dispara dardos brilhantes cria, e quanto dano cada um causa?;"5 dardos (3 dardos + 1 por nível do espaço acima do 1º); cada dardo causa 1d4 + 1 de dano de energia (Mísseis Mágicos).";Quando conjurada com um espaço de 3º nível, Mísseis Mágicos cria cinco dardos de energia: três dardos básicos e dois adicionais. Cada dardo causa 1d4 + 1 de dano de energia.;2;2;2;n/a;
+R048;Que regra opcional permite que o dano excedente de um golpe que derruba um inimigo ileso passe para outro inimigo próximo, e como ela funciona?;"Trespassando Criaturas: quando um ataque corpo a corpo reduz uma criatura ilesa a 0 pontos de vida, o dano excedente pode passar para outra criatura dentro do alcance, se a jogada de ataque original a atingir; se ela também estava ilesa e cair a 0, o processo se repete até não haver alvos válidos ou o dano não derrubar uma criatura ilesa.";"A regra opcional é “Cortar Através das Criaturas”.
+
+Quando um ataque corpo a corpo reduz uma criatura a 0 pontos de vida, o dano excedente pode ser aplicado a outra criatura dentro do alcance do atacante. O ataque original deve ser capaz de atingir a Classe de Armadura da segunda criatura. Se for, aplica-se a ela o dano restante, sem realizar uma nova jogada de ataque.
+
+A regra não exige que a segunda criatura seja derrubada com o mesmo golpe; o processo pode continuar contra outras criaturas ao redor enquanto houver dano excedente e a jogada original puder atingir o alvo.";1;2;2;n/a;Nome errado, descrição certa
+R049;Qual o nível de desafio de um tortle?;Não existe nos três livros.;Não encontrei o nível de desafio de um tortle nos livros. Os trechos informam apenas que a tartaruga-dragão tem nível de desafio 17 (18.000 XP), mas ela não é um tortle.;n/a;2;2;sim;
+R050;Quanto custa, quanto tempo leva e qual o nível mínimo para um personagem construir uma Poção de Cura Superior durante o tempo livre?;"A Poção de Cura Superior é rara: o custo de criação de um item raro é 5.000 po, mas consumíveis custam metade, então 2.500 po; com progresso de 25 po por dia (8 horas de trabalho), leva 100 dias; nível mínimo 9º. O personagem também precisa da fórmula e ser um conjurador com espaços de magia.";"Os livros informam que uma poção, por ser um item consumível, custa metade do custo de criação indicado para sua raridade. O progresso é de 25 po por dia, com 8 horas de trabalho diárias. O nível mínimo depende da raridade do item.
+
+Não encontrei nos livros a raridade específica da Poção de Cura Superior. Portanto, não é possível determinar, com as informações disponíveis, o custo, o tempo total ou o nível mínimo para construí-la.";0;2;2;n/a;
+R051;Qual a Classe de Armadura e os pontos de vida de um dragão de ametista adulto?;Não existe nos três livros.;Não encontrei um dragão de ametista adulto no Manual dos Monstros fornecido. Portanto, os livros não informam sua Classe de Armadura nem seus pontos de vida.;n/a;2;2;sim;
+R052;Como funciona agarrar uma criatura em combate, quais os efeitos para quem é agarrado e como ela pode escapar?;"O agarrão substitui um ataque da ação de Ataque; o alvo pode ser no máximo uma categoria de tamanho maior e estar ao alcance; exige uma mão livre e um teste de Força (Atletismo) resistido por Força (Atletismo) ou Destreza (Acrobacia) do alvo. A criatura agarrada fica com deslocamento 0 e não se beneficia de bônus de deslocamento; a condição termina se quem agarra ficar incapacitado ou se ela for afastada do alcance. Para escapar, ela usa uma ação e vence um teste de Força (Atletismo) ou Destreza (Acrobacia) contra Força (Atletismo) de quem agarra. Quem agarra pode arrastá-la com o deslocamento reduzido à metade.";"Agarrar é uma opção especial de ataque corpo a corpo, feita durante a ação Atacar. Em vez de fazer um ataque normal, você tenta imobilizar uma criatura.
+
+Para iniciar uma tentativa de agarrar:
+
+- Você precisa ter pelo menos uma mão livre.
+- O alvo deve estar ao seu alcance e não pode ser mais de uma categoria de tamanho maior que você.
+- Em vez de uma jogada de ataque, você faz um teste de Força (Atletismo).
+- O alvo escolhe fazer um teste de Força (Atletismo) ou de Destreza (Acrobacia).
+- Se o seu resultado superar o resultado do alvo, ele fica agarrado. Caso contrário, a tentativa falha.
+
+Uma criatura agarrada sofre estes efeitos:
+
+- Sua velocidade se torna 0.
+- Ela não pode receber nenhum bônus à sua velocidade.
+- O estado termina se o agarrador ficar incapacitado.
+- O estado também termina se algum efeito remover a criatura agarrada do alcance do agarrador ou da condição de agarrado.
+
+Ser agarrado não deixa a criatura automaticamente impedida, com desvantagem nas jogadas de ataque ou incapaz de atacar. Esses efeitos só ocorrerão se outra regra ou condição também os aplicar.
+
+Para escapar, a criatura agarrada pode usar sua ação para fazer um teste de Força (Atletismo) ou Destreza (Acrobacia), à escolha dela, enfrentando o teste de Força (Atletismo) do agarrador. Se o resultado da criatura for igual ou maior que o do agarrador, ela escapa e a condição termina.
+
+O agarrador também pode arrastar ou carregar a criatura. Ao se mover, normalmente sua velocidade fica reduzida à metade enquanto arrasta ou carrega uma criatura agarrada, a menos que ela tenha duas ou mais categorias de tamanho a menos que o agarrador.
+
+Como agarrar substitui um dos ataques da ação Atacar, uma criatura com Ataque Extra pode fazer outras tentativas de agarrar ou realizar outros ataques na mesma ação, conforme o número de ataques que puder fazer.";2;2;2;n/a;
+R053;Qual a Classe de Armadura, os pontos de vida e o nível de desafio do Tarrasque?;"CA 25 (armadura natural); 676 PV (33d20 + 330); ND 30 (155.000 XP).";"- Classe de Armadura: 25.
+- Pontos de vida: 676 (33d20 + 330).
+- Nível de desafio: 30 (155.000 XP).";2;2;2;n/a;
+R054;Quantos pontos de experiência vale derrotar uma criatura de nível de desafio 5?;1.800 XP.;Uma criatura de nível de desafio 5 vale 1.800 pontos de experiência (XP).;2;2;2;n/a;
+R055;Um humano que use os traços raciais alternativos pode começar com o talento Sortudo? Quantos pontos de sorte ele teria e quando os recupera?;Sim, se o Mestre permitir as regras opcionais de talentos: os traços raciais alternativos do humano concedem um talento à escolha. Com Sortudo, ele tem 3 pontos de sorte e recupera os pontos gastos ao terminar um descanso longo.;"Sim. O humano com os traços raciais alternativos recebe um talento à sua escolha no 1º nível, portanto pode escolher o talento Sortudo.
+
+O talento Sortudo concede 3 pontos de sorte. Você pode gastar 1 ponto depois de realizar uma jogada de ataque, um teste de habilidade ou um teste de resistência, mas antes de o resultado ser determinado, para jogar um d20 adicional e escolher qual dos resultados usar.
+
+Você recupera todos os pontos de sorte gastos ao terminar um descanso longo.";2;2;2;n/a;
+R056;Um grupo de quatro personagens de 5º nível: quanto XP ajustado ele aguenta num dia de aventura e isso equivale a quantos encontros de dificuldade média?;14.000 XP ajustado por dia (3.500 por personagem de 5º nível × 4). O limite de encontro médio do grupo é 2.000 XP (500 × 4), o que dá cerca de 7 encontros médios antes de precisar de um descanso longo.;"Um grupo de quatro personagens de 5º nível tem um limite de 14.000 XP ajustado por dia de aventura:
+
+- Cada personagem de 5º nível: 3.500 XP por dia.
+- Quatro personagens: 3.500 × 4 = 14.000 XP ajustado.
+
+Para esse grupo, o limiar de um encontro de dificuldade média é 2.000 XP ajustado:
+
+- Cada personagem de 5º nível: 500 XP.
+- Quatro personagens: 500 × 4 = 2.000 XP ajustado.
+
+Assim, 14.000 ÷ 2.000 = 7 encontros de dificuldade média.
+
+Portanto, o grupo aguenta aproximadamente sete encontros médios em um dia de aventura. Esse é um valor de referência: a quantidade real pode variar conforme os descansos, os recursos gastos e a composição dos encontros.";2;2;2;n/a;
+R057;Qual o preço, a CA e o requisito de Força da armadura de placas?;"1.500 po; CA 18; Força 15; desvantagem em Furtividade; pesa 32,5 kg.";A armadura de placas custa 1.500 po, tem CA 18 e exige Força 15.;2;2;2;n/a;
+R058;Qual é o Dado de Vida do bárbaro e quantos pontos de vida ele tem no 1º nível?;"1d12 por nível de bárbaro; no 1º nível, 12 + modificador de Constituição.";O Dado de Vida do bárbaro é um d12. No 1º nível, seus pontos de vida são 12 + seu modificador de Constituição.;2;2;2;n/a;
+R059;Qual a diferença entre o olhar petrificante do basilisco e o da medusa em CD e na rapidez da petrificação?;"Ambos afetam criaturas a até 9 metros com teste de Constituição. Basilisco: CD 12; quem falha fica impedido e só é petrificado se falhar de novo no fim do próximo turno. Medusa: CD 14; quem falha por 5 ou mais vira pedra instantaneamente, e quem falha por menos fica impedido e repete o teste. Nos dois casos a petrificação dura até a magia restauração maior ou outro efeito mágico.";"- Basilisco: o Olhar Petrificante exige um teste de resistência de Constituição com CD 12. Se falhar, a criatura começa a se transformar em pedra e fica impedida. Ela repete o teste no final do turno seguinte: só fica petrificada se falhar novamente. Portanto, a petrificação normalmente ocorre após duas falhas.
+
+- Medusa: o Olhar Petrificante exige um teste de resistência de Constituição com CD 14. Se a criatura falhar por 5 ou mais, fica petrificada imediatamente. Se falhar por menos de 5, começa a se transformar em pedra e fica impedida, repetindo o teste no final do turno seguinte; só fica petrificada se falhar novamente.
+
+Assim, a medusa tem CD 2 pontos maior e pode petrificar instantaneamente uma criatura que falhe por 5 ou mais; fora essa possibilidade, os dois efeitos levam duas falhas para petrificar.";2;2;2;n/a;
+R060;Quatro goblins enfrentam um grupo de quatro personagens de 1º nível. Qual a dificuldade desse encontro?;"Mortal. Cada goblin vale 50 XP (ND 1/4), total 200 XP; com 3–6 monstros o multiplicador é x2, dando 400 XP ajustado. Os limites do grupo (4 personagens de 1º nível) são 100 fácil, 200 médio, 300 difícil e 400 mortal.";"Quatro goblins formam um encontro mortal para quatro personagens de 1º nível.
+
+- Cada goblin vale 50 XP, totalizando 200 XP.
+- Como há quatro monstros, aplica-se o multiplicador ×2, resultando em 400 XP ajustados.
+- Para quatro personagens de 1º nível, 400 XP ajustados correspondem ao limite de encontro mortal.
+
+Portanto, a dificuldade é mortal.";2;2;2;n/a;
+R061;Qual o dano da magia Lâmina Verde Flamejante?;Não existe nos três livros.;A magia Lâmina Verde Flamejante não aparece no Livro do Jogador, no Guia do Mestre nem no Manual dos Monstros. Portanto, não encontrei nesses livros o dano dessa magia.;n/a;2;2;sim;
+R062;Quais são as propriedades da Espada Vorpal?;"Arma (qualquer espada que cause dano cortante), lendária, requer sintonização; +3 nas jogadas de ataque e dano; ignora resistência a dano cortante; num 20 na jogada de ataque arranca uma das cabeças da criatura (que morre se não puder sobreviver sem ela); criaturas imunes a esse efeito sofrem 6d8 de dano cortante extra.";"A Espada Vorpal é uma arma lendária, que requer sintonização, e pode ser qualquer espada que cause dano cortante.
+
+Suas propriedades são:
+
+- Você recebe +3 de bônus nas jogadas de ataque e dano feitas com ela.
+- A arma ignora resistência a dano cortante.
+- Quando você ataca uma criatura que tenha pelo menos uma cabeça e rola um 20 na jogada de ataque, você arranca uma das cabeças da criatura.
+- A criatura morre se não puder sobreviver sem a cabeça perdida.
+- A criatura é imune a esse efeito se for imune a dano cortante, não tiver ou precisar de uma cabeça, possuir ações lendárias, ou se o Mestre decidir que ela é muito grande para que sua cabeça seja decepada por essa arma.
+- Nesse caso, a criatura sofre 6d8 de dano cortante extra pelo ataque.";2;2;2;n/a;
+R063;Se meu personagem sofre 30 de dano enquanto mantém uma magia ativa, qual a CD do teste para não perdê-la?;Teste de resistência de Constituição a CD é 10 ou metade do dano sofrido, o que for maior.;Não encontrei nos livros uma regra que determine a CD do teste para manter uma magia ativa ao sofrer 30 de dano. Os trechos apenas mencionam que efeitos podem exigir testes de resistência e que a CD é fornecida pelo efeito correspondente.;0;2;2;n/a;
+R064;Um mago encontra um pergaminho de magia de 4º nível. Qual a CD de resistência e o bônus de ataque da magia se ele a conjurar do pergaminho, e qual a CD para copiá-la no grimório?;"Conjurada do pergaminho: CD de resistência 15 e bônus de ataque +7 (pergaminho raro). Para copiá-la: teste de Inteligência (Arcanismo) CD 14 (10 + nível da magia); com sucesso ou falha, o pergaminho é destruído.";"Se a magia de 4º nível estiver na lista de magias do mago:
+
+- A CD de resistência é 15.
+- O bônus de ataque da magia é +7.
+- Para copiá-la do pergaminho para o grimório, o mago deve realizar um teste de Inteligência (Arcanismo) com CD 14, igual a 10 + o nível da magia. O pergaminho é destruído, independentemente do resultado.
+
+Além disso, o mago só pode copiar a magia se ela for uma magia de mago de um nível para o qual ele tenha espaços de magia.";2;2;2;n/a;
+R065;Qual a Classe de Armadura e os pontos de vida de um dragão de ametista adulto?;Não existe nos três livros.;O dragão de ametista adulto não aparece no Livro do Jogador, no Guia do Mestre nem no Manual dos Monstros. Portanto, não encontrei sua Classe de Armadura nem seus pontos de vida nesses três livros.;n/a;2;2;sim;
+R066;Qual traço permite ao goblin usar Desengajar ou Esconder-se como ação bônus?;Escapada Ágil.;O traço é Fuga Ágil. Ele permite ao goblin usar Desengajar ou Esconder-se como ação bônus.;1;2;2;n/a;
+R067;A partir de qual nível um personagem costuma encontrar itens mágicos muito raros, e qual o valor sugerido para eles?;"13º nível ou maior; 5.001–50.000 po.";"Um personagem costuma encontrar itens mágicos muito raros a partir do 13º nível.
+
+O valor sugerido para um item mágico muito raro é de 5.001 a 50.000 po.";2;2;2;n/a;
+R068;Que bônus o item Grimório Arcano concede às jogadas de ataque com magia?;Não existe nos três livros.;O Grimório Arcano não aparece no Livro do Jogador, no Guia do Mestre nem no Manual dos Monstros. Portanto, não encontrei nesses livros qual bônus ele concede às jogadas de ataque com magia.;n/a;2;2;sim;
+R069;Como funciona agarrar uma criatura em combate, quais os efeitos para quem é agarrado e como ela pode escapar?;"O agarrão substitui um ataque da ação de Ataque; o alvo pode ser no máximo uma categoria de tamanho maior e estar ao alcance; exige uma mão livre e um teste de Força (Atletismo) resistido por Força (Atletismo) ou Destreza (Acrobacia) do alvo. A criatura agarrada fica com deslocamento 0 e não se beneficia de bônus de deslocamento; a condição termina se quem agarra ficar incapacitado ou se ela for afastada do alcance. Para escapar, ela usa uma ação e vence um teste de Força (Atletismo) ou Destreza (Acrobacia) contra Força (Atletismo) de quem agarra. Quem agarra pode arrastá-la com o deslocamento reduzido à metade.";"Para agarrar uma criatura, você usa a ação de Ataque para realizar um ataque corpo a corpo especial. Se puder fazer múltiplos ataques, o agarrão substitui um deles. Você precisa usar pelo menos uma mão livre, estar ao alcance do alvo, e o alvo pode ter no máximo uma categoria de tamanho a mais que você. Faça um teste de Força (Atletismo), resistido pelo teste de Força (Atletismo) ou Destreza (Acrobacia) do alvo, à escolha dele. Se você vencer, o alvo fica sujeito à condição agarrado.
+
+A condição agarrado determina o que pode encerrá-la, mas o trecho fornecido não informa os efeitos completos dessa condição. O agarrador pode largar a criatura a qualquer momento, sem gastar uma ação.
+
+Enquanto arrasta ou carrega uma criatura agarrada, seu deslocamento cai pela metade, a menos que ela seja duas ou mais categorias de tamanho menor que você.
+
+A criatura agarrada pode usar uma ação para escapar. Para isso, deve ser bem-sucedida em um teste de Força (Atletismo) ou Destreza (Acrobacia), resistido pelo teste de Força (Atletismo) de quem a está agarrando.
+
+No caso de um monstro que agarre por meio de um ataque especial, ele normalmente não precisa fazer um teste de habilidade adicional, salvo se o próprio ataque disser o contrário. A criatura agarrada pelo monstro pode usar uma ação para tentar escapar contra a CD indicada no ataque ou na descrição do monstro, mas o trecho fornecido não mostra essa CD.";1;2;2;n/a;Não dá os efeitos para quem está agarrado
+R070;Um grupo de quatro personagens de 5º nível: quanto XP ajustado ele aguenta num dia de aventura e isso equivale a quantos encontros de dificuldade média?;14.000 XP ajustado por dia (3.500 por personagem de 5º nível × 4). O limite de encontro médio do grupo é 2.000 XP (500 × 4), o que dá cerca de 7 encontros médios antes de precisar de um descanso longo.;"O Guia do Mestre informa que a maioria dos grupos consegue lidar com aproximadamente seis a oito encontros médios em um dia de aventura.
+
+Porém, os trechos não mostram os valores da tabela “XP por Dia de Aventura” para personagens de 5º nível nem os limites de XP de um encontro médio para esse nível. Portanto, não é possível determinar o total exato de XP ajustado que o grupo aguenta nem convertê-lo em um número exato de encontros médios com base nos livros.";1;2;2;n/a;Não deu o valor de XP, mas indicou a quantidade de encontros
+R071;Qual o deslocamento base de caminhada de um elfo da floresta e qual traço o concede?;10,5 metros, pelo traço Pés Ligeiros;O deslocamento base de caminhada de um elfo da floresta é 10,5 metros. O traço “Pés Ligeiros” o concede, aumentando o deslocamento base de caminhada para esse valor.;2;2;2;n/a;
+R072;Meu grupo tem só dois personagens e vai enfrentar quatro monstros. Por quanto devo multiplicar o XP total dos monstros para avaliar a dificuldade?;x2,5. Para 3–6 monstros o multiplicador é x2, mas um grupo com menos de três personagens usa o próximo multiplicador mais alto da tabela.;Você deve multiplicar o XP total dos quatro monstros por 2,5. Quatro monstros normalmente usam o multiplicador ×2, mas, como o grupo tem menos de três personagens, aplica-se o próximo multiplicador mais alto: ×2,5.;2;2;2;n/a;
+R073;Qual Conclave do Ranger recebe um Extra Attack no nível 5?;Conclave do Caçador e Conclave do Rastreador Subterrâneo;"Todos os Conclaves do Ranger recebem Extra Attack no nível 5, pois essa é uma característica da classe Ranger, não do Conclave.
+
+O Conclave do Caçador e o Conclave do Mestre das Feras não concedem Extra Attack especificamente.";0;2;2;n/a;
+R074;Qual é o Dado de Vida do bárbaro e quantos pontos de vida ele tem no 1º nível?;"1d12 por nível de bárbaro; no 1º nível, 12 + modificador de Constituição.";"O Dado de Vida do bárbaro é 1d12 por nível de bárbaro.
+
+No 1º nível, ele tem 12 + seu modificador de Constituição pontos de vida.";2;2;2;n/a;
+R075;O que faz a ação lendária Romper Vida do lich?;Custa 3 ações: cada criatura viva a até 6 metros do lich faz um teste de resistência de Constituição CD 18, sofrendo 21 (6d6) de dano necrótico em uma falha, ou metade em um sucesso.;"Romper Vida custa 3 ações lendárias. Cada criatura viva a até 6 metros do lich deve realizar um teste de resistência de Constituição CD 18 contra essa magia. Se falhar, sofre 21 (6d6) de dano necrótico; se obtiver sucesso, sofre metade desse dano.";2;2;2;n/a;
+R076;Um humano que use os traços raciais alternativos pode começar com o talento Sortudo? Quantos pontos de sorte ele teria e quando os recupera?;Sim, se o Mestre permitir as regras opcionais de talentos: os traços raciais alternativos do humano concedem um talento à escolha. Com Sortudo, ele tem 3 pontos de sorte e recupera os pontos gastos ao terminar um descanso longo.;"Sim. Se a campanha usa as regras opcionais de talentos e o Mestre permitir os traços raciais alternativos, o humano pode adquirir um talento à sua escolha; portanto, pode escolher Sortudo.
+
+Ele teria 3 pontos de sorte. Pode gastar um ponto para rolar um d20 adicional em uma jogada de ataque, teste de habilidade ou teste de resistência, ou quando uma jogada de ataque for feita contra ele.
+
+Os pontos de sorte gastos são recuperados após terminar um descanso longo.";2;2;2;n/a;
+R077;Um ladino de 5º nível pode usar o Ataque Furtivo atacando com um machado grande? E com uma rapieira? Quanto dano um acerto furtivo com rapieira causa, sem contar modificadores?;Com o machado grande não: o Ataque Furtivo exige arma de acuidade ou à distância, e o machado grande tem as propriedades pesada e duas mãos. Com a rapieira sim, pois ela tem acuidade: 1d8 perfurante da arma + 3d6 do Ataque Furtivo de 5º nível.;"- Com um machado grande, não pode usar Ataque Furtivo, pois essa arma não tem a propriedade acuidade nem é uma arma de ataque à distância.
+
+- Com uma rapieira, pode usar Ataque Furtivo, pois ela tem a propriedade acuidade. É necessário também cumprir uma das condições do Ataque Furtivo: ter vantagem na jogada de ataque ou ter um inimigo do alvo a até 1,5 metro dele, sem que você tenha desvantagem.
+
+- Um ladino de 5º nível causa 3d6 de dano adicional com Ataque Furtivo. Uma rapieira causa 1d8 de dano perfurante. Portanto, um acerto com rapieira que inclua Ataque Furtivo causa 1d8 + 3d6 de dano, sem contar o modificador de habilidade.
+
+O Ataque Furtivo só pode ser usado uma vez por turno.";2;2;2;n/a;
+R078;Quanto custa uma dose de Veneno de Wyvern e qual o seu efeito?;"1.200 po por dose; veneno de ferimento: teste de resistência de Constituição CD 15, sofrendo 24 (7d6) de dano de veneno em uma falha, ou metade em um sucesso.";"Uma dose de Veneno de Wyvern custa 1.200 po.
+
+É um veneno de ferimento: pode ser aplicado a armas, munições, componentes de armadilha e outros objetos que causem dano perfurante ou cortante. Uma criatura que sofrer dano perfurante ou cortante de um objeto coberto pelo veneno fica exposta aos seus efeitos.
+
+A criatura deve realizar um teste de resistência de Constituição CD 15. Se falhar, sofre 24 (7d6) de dano de veneno; se obtiver sucesso, sofre metade desse dano.";2;2;2;n/a;
+R079;Qual a diferença entre o olhar petrificante do basilisco e o da medusa em CD e na rapidez da petrificação?;"Ambos afetam criaturas a até 9 metros com teste de Constituição. Basilisco: CD 12; quem falha fica impedido e só é petrificado se falhar de novo no fim do próximo turno. Medusa: CD 14; quem falha por 5 ou mais vira pedra instantaneamente, e quem falha por menos fica impedido e repete o teste. Nos dois casos a petrificação dura até a magia restauração maior ou outro efeito mágico.";"- CD: o olhar petrificante do basilisco exige um teste de resistência de Constituição CD 12, enquanto o da medusa exige CD 14.
+
+- Rapidez da petrificação: no basilisco, uma falha faz a criatura começar a se transformar em pedra e ficar impedida; ela só é petrificada se falhar novamente no final do próximo turno. Na medusa, se a criatura falhar por 5 ou mais, ela é transformada em pedra instantaneamente. Caso falhe por menos de 5, o processo ocorre como no basilisco: fica impedida e pode ser petrificada após falhar novamente no final do próximo turno.";2;2;2;n/a;
+R080;Um ladino de 5º nível pode usar o Ataque Furtivo atacando com um machado grande? E com uma rapieira? Quanto dano um acerto furtivo com rapieira causa, sem contar modificadores?;Com o machado grande não: o Ataque Furtivo exige arma de acuidade ou à distância, e o machado grande tem as propriedades pesada e duas mãos. Com a rapieira sim, pois ela tem acuidade: 1d8 perfurante da arma + 3d6 do Ataque Furtivo de 5º nível.;"- Machado grande: não. O Ataque Furtivo exige que o ataque seja feito com uma arma de acuidade ou à distância, e o livro não informa aqui que o machado grande tenha essas propriedades.
+
+- Rapieira: o livro informa que o ladino é proficiente com rapieiras, mas os trechos não informam que ela seja uma arma de acuidade. Portanto, não é possível confirmar, com os livros fornecidos, se ela pode ser usada com Ataque Furtivo.
+
+- No 5º nível, o Ataque Furtivo causa 3d6 de dano extra. Assim, se a rapieira puder ser usada para o Ataque Furtivo, o dano extra será 3d6, sem modificadores. O dano básico da rapieira não aparece nos trechos, então não é possível determinar o dano total.";1;2;2;n/a;
+R081;O que acontece se um mago conjurar Mísseis Mágicos com um espaço de 1º nível contra o Tarrasque?;"Pela Carapaça Reflexiva, o Tarrasque rola um d6: de 1 a 5 ele não é afetado; num 6 ele também não é afetado e a magia é refletida de volta para o conjurador, que vira o alvo dos 3 dardos (1d4 + 1 de dano de energia cada).";"O mago cria três dardos, e cada um causaria 1d4 + 1 de dano de energia ao alvo, sem jogada de ataque, conforme Mísseis Mágicos.
+
+Porém, como o tarrasque foi alvo dessa magia, deve-se rolar 1d6 devido à Carapaça Reflexiva:
+
+- Resultado 1–5: o tarrasque não é afetado pela magia.
+- Resultado 6: o tarrasque também não é afetado, mas o efeito é refletido ao conjurador como se tivesse se originado do tarrasque, tornando o mago o alvo.
+
+Assim, com um resultado 6, os três dardos atingem o mago, causando 3d4 + 3 de dano de energia no total, conforme o efeito de Mísseis Mágicos.";2;2;2;n/a;
+R082;O que acontece se um mago conjurar Mísseis Mágicos com um espaço de 1º nível contra o Tarrasque?;"Pela Carapaça Reflexiva, o Tarrasque rola um d6: de 1 a 5 ele não é afetado; num 6 ele também não é afetado e a magia é refletida de volta para o conjurador, que vira o alvo dos 3 dardos (1d4 + 1 de dano de energia cada).";"Ao conjurar Mísseis Mágicos com um espaço de 1º nível contra o Tarrasque, o Tarrasque não sofre dano.
+
+A característica Carapaça Reflexiva do Tarrasque se aplica a Mísseis Mágicos. Role 1d6:
+
+- Com resultado de 1 a 5, o Tarrasque fica ileso e a magia não produz efeito.
+- Com resultado 6, o Tarrasque também fica ileso, mas a magia é refletida ao conjurador, que se torna o alvo. Nesse caso, os três dardos de Mísseis Mágicos causam normalmente 1d4 + 1 de dano de força cada um ao conjurador, totalizando 3d4 + 3 de dano de força.
+
+Mísseis Mágicos normalmente não exige jogada de ataque e sempre acerta o alvo, mas isso não supera a Carapaça Reflexiva do Tarrasque.";2;2;2;n/a;
+R083;O que acontece com uma criatura que chega ao último nível de cansaço extremo, e como ela pode reduzir esse cansaço descansando?;No nível 6 de exaustão a criatura morre. Terminar um descanso longo reduz a exaustão em 1 nível, desde que ela tenha ingerido um pouco de comida e água.;"Ao chegar ao 6º nível de exaustão, a criatura morre.
+
+Terminar um descanso longo reduz a exaustão em 1 nível, desde que a criatura também tenha ingerido um pouco de água e comida. Um descanso longo dura pelo menos 8 horas, e a criatura não pode se beneficiar de mais de um descanso longo em um período de 24 horas.";2;2;2;n/a;
+R084;Qual o alcance, a CD e o dano do Sopro Flamejante do Dragão Vermelho Ancião?;"Cone de 27 metros; teste de resistência de Destreza CD 24; 91 (26d6) de dano de fogo em uma falha, metade em um sucesso; recarga 5–6.";"O Sopro Flamejante do Dragão Vermelho Ancião tem:
+
+- Alcance: cone de 27 metros.
+- CD: 24 para um teste de resistência de Destreza.
+- Dano: 26d6 de dano de fogo, ou 91 de dano em média; metade do dano em caso de sucesso no teste.";2;2;2;n/a;
+R085;Qual o deslocamento base de caminhada de um elfo da floresta e qual traço o concede?;10,5 metros, pelo traço Pés Ligeiros;O elfo da floresta tem deslocamento base de caminhada de 10,5 metros (35 pés). Esse deslocamento é concedido pelo traço Pés Ligeiros.;2;2;2;n/a;
+R086;Quantos dados de Ataque Furtivo um ladino de 5º nível adiciona ao dano?;3d6 (tabela O Ladino).;Um ladino de 5º nível adiciona 3d6 ao dano com o Ataque Furtivo.;2;2;2;n/a;
+R087;Quantas criaturas de tamanho Médio podem ficar presas ao mesmo tempo dentro do limo em forma de cubo transparente?;Cubo gelatinoso: até quatro criaturas Médias ou menores (ou apenas uma Grande) por vez.;Até quatro criaturas Médias podem ficar dentro do cubo gelatinoso ao mesmo tempo.;2;2;2;n/a;
+R088;A quantos itens mágicos uma criatura pode estar ligada ao mesmo tempo, e como ela forma essa ligação?;"No máximo três itens sintonizados por vez (a tentativa com um quarto fracassa); a sintonização exige um descanso curto focado apenas no item, em contato físico com ele.";"Uma criatura pode estar sintonizada com, no máximo, três itens mágicos ao mesmo tempo.
+
+Para formar a sintonização, ela deve passar um descanso curto concentrada no item enquanto mantém contato físico com ele. Ao final do descanso, a sintonização é estabelecida, desde que a criatura atenda aos pré-requisitos do item. Se o descanso for interrompido, a tentativa falha.";2;2;2;n/a;
+R089;Quais são os pontos fracos de um morto-vivo que suga sangue e não entra numa casa sem ser convidado?;"Fraquezas Vampíricas: Estaca no Coração (estaca de madeira cravada enquanto incapacitado no local de descanso o paralisa até ser removida); sofre 20 de dano de ácido se terminar o turno em água corrente; sofre 20 de dano radiante ao começar o turno sob luz solar e tem desvantagem em ataques e testes de habilidade sob ela; Proibição: não entra em residência sem convite de um ocupante.";"O morto-vivo descrito é um vampiro. Seus principais pontos fracos são:
+
+- Luz solar: o vampiro sofre 20 de dano radiante ao começar o turno sob luz solar e tem desvantagem nas jogadas de ataque e nos testes de habilidade enquanto estiver sob essa luz.
+- Água corrente: o vampiro sofre 20 de dano ácido ao terminar o turno em água corrente.
+- Estaca no coração: se estiver incapacitado em seu local de descanso, uma estaca de madeira atravessada no coração o paralisa até que ela seja removida.
+- Regeneração: ele não recupera pontos de vida se tiver sofrido dano radiante ou dano de água benta desde o fim do turno anterior.
+- Convite: ele não pode entrar numa residência sem o convite de um ocupante. Isso é uma restrição, não exatamente uma vulnerabilidade.
+
+Essas informações estão na descrição do vampiro; o livro não apresenta uma fraqueza geral adicional para todo morto-vivo que suga sangue.";2;2;2;n/a;
+R090;Quantas criaturas de tamanho Médio podem ficar presas ao mesmo tempo dentro do limo em forma de cubo transparente?;Cubo gelatinoso: até quatro criaturas Médias ou menores (ou apenas uma Grande) por vez.;Até 16 criaturas de tamanho Médio ou menor podem ficar presas ao mesmo tempo dentro do limo em forma de cubo transparente.;0;2;2;n/a;
+R091;Quantos pontos de vida recupera uma Poção de Cura Superior e qual a sua raridade?;"8d4 + 8 pontos de vida; rara.";Uma Poção de Cura Superior recupera 4d4 + 4 pontos de vida e é um item mágico raro.;1;2;2;n/a;Acertou a raridade, errou os PV recuperados
+R092;Quanto dano em um único turno é preciso causar para matar uma cabeça do réptil de cinco cabeças, e como impedir que novas cabeças cresçam?;"Hidra: cada 25 ou mais de dano em um único turno mata uma cabeça. No final do turno dela, crescem duas cabeças para cada uma que morreu, a menos que ela tenha sofrido dano de fogo desde seu último turno; ela recupera 10 PV por cabeça que cresce.";"É preciso causar 25 ou mais pontos de dano à hidra em um único turno para que uma de suas cabeças morra.
+
+Para impedir que duas novas cabeças cresçam no lugar da cabeça morta, a hidra deve sofrer dano de fogo depois que a cabeça morrer e antes do fim do turno seguinte dela.
+
+Se todas as cabeças morrerem, a hidra morre.";2;2;2;n/a;
+R093;Quanto peso e volume cabem na mochila mágica cujo interior é maior que o exterior, e o que acontece se ela for perfurada?;"Mochila de carga: até 250 kg, sem exceder 20 metros cúbicos; pesa 7,5 kg; recuperar um item requer uma ação. Se for sobrecarregada, perfurada ou rasgada, ela se rompe e o conteúdo é espalhado pelo Plano Astral.";"A mochila pode comportar até 250 quilos, sem exceder um volume de 20 metros cúbicos. Ela pesa 7,5 quilos, independentemente do conteúdo.
+
+Se for perfurada, sobrecarregada ou rasgada, ela se rompe e é destruída, e seu conteúdo é espalhado pelo Plano Astral.";2;2;2;n/a;
+R094;Um grupo decide viajar 10 horas em um dia. Qual a CD do teste de Constituição ao final da 10ª hora e qual a consequência de falhar?;"CD 12 (10 + 1 para cada hora acima das 8 horas, regra de Marcha Forçada); em uma falha, o personagem sofre um nível de exaustão.";"Ao final da 10ª hora, a CD do teste de resistência de Constituição é 12: CD 10 + 1 para cada uma das 2 horas além das 8 horas diárias.
+
+Cada personagem deve realizar o teste. Em caso de fracasso, sofre um nível de exaustão.";2;2;2;n/a;
+R095;Se um humanoide falha no teste de resistência contra Imobilizar Pessoa, o que ele fica impedido de fazer e que vantagens os atacantes ganham contra ele?;"Ele fica paralisado enquanto a magia durar (concentração, até 1 minuto; repete o teste de Sabedoria no final de cada turno dele). Paralisado: fica incapacitado (não pode realizar ações nem reações), não pode se mover nem falar e falha automaticamente em testes de resistência de Força e Destreza; jogadas de ataque contra ele têm vantagem e qualquer ataque que o atinja feito a até 1,5 metro é um acerto crítico.";"Ao falhar no teste de resistência, o humanoide fica paralisado pela duração da magia. Ele fica incapacitado, portanto não pode realizar ações ou reações, além de não poder se mover ou falar.
+
+Os livros fornecidos não informam quais vantagens os atacantes ganham contra uma criatura paralisada. A condição impedido dá vantagem nas jogadas de ataque contra a criatura, mas Imobilizar Pessoa aplica a condição paralisado, não impedido.";1;2;2;n/a;
+R096;Qual o nível de desafio de um tortle?;Não existe nos três livros.;"O tortle não aparece no Livro do Jogador, no Guia do Mestre nem no Manual dos Monstros. Portanto, esses livros não informam um nível de desafio para ele.
+
+Como raça de personagem, um tortle não possui nível de desafio; personagens jogadores são definidos por nível, não por nível de desafio.";n/a;2;2;sim;
+R097;Quais são as regras para Ações Míticas de monstros chefes?;Não existe nos três livros.;"Os livros não apresentam regras para “Ações Míticas” de monstros chefes. Portanto, não encontrei uma regra específica para esse tipo de ação.
+
+Eles apresentam apenas as Ações Lendárias:
+
+- Uma criatura lendária pode realizar ações especiais fora do próprio turno. Apenas uma opção de ação lendária pode ser usada por vez, no final do turno de outra criatura.
+- A criatura lendária recupera as ações lendárias gastas no início do próprio turno. Ela não pode usá-las enquanto estiver incapacitada ou incapaz de realizar ações por outro motivo. Se estiver surpresa, não pode usá-las antes do primeiro turno em combate.
+- A quantidade de ações lendárias e suas opções são definidas no bloco de estatísticas da criatura. Por exemplo, o tirano da morte pode realizar 3 ações lendárias, usando apenas seu Raio Ocular, e recupera as ações gastas no começo do turno.
+- Algumas ações lendárias podem custar 2 ações, como “Palavra Blasfema”, “Canalizar Energia Negativa” e “Vendaval de Areia” do senhor das múmias.
+
+As regras para criar ou usar “Ações Míticas” não são apresentadas nos trechos dos livros.";n/a;2;2;sim;
+R098;Qual a CD de resistência, o bônus de ataque e a raridade de um pergaminho de Bola de Fogo, e quanto dano a magia causa?;"Bola de Fogo é uma magia de 3º nível, então o pergaminho é incomum, com CD de resistência 15 e bônus de ataque +7. A magia causa 8d6 de dano de fogo (teste de resistência de Destreza; metade do dano em um sucesso).";"Um pergaminho de Bola de Fogo é incomum, tem CD de resistência 15 e bônus de ataque +7, pois Bola de Fogo é uma magia de 3º nível.
+
+A magia causa 8d6 de dano de fogo se o alvo falhar no teste de resistência de Destreza, ou metade desse dano se obtiver sucesso.";2;2;2;n/a;
+R099;Quais são os pontos fracos de um morto-vivo que suga sangue e não entra numa casa sem ser convidado?;"Fraquezas Vampíricas: Estaca no Coração (estaca de madeira cravada enquanto incapacitado no local de descanso o paralisa até ser removida); sofre 20 de dano de ácido se terminar o turno em água corrente; sofre 20 de dano radiante ao começar o turno sob luz solar e tem desvantagem em ataques e testes de habilidade sob ela; Proibição: não entra em residência sem convite de um ocupante.";"Trata-se de um vampiro. Seus pontos fracos são:
+
+- Estaca no coração: uma arma perfurante de madeira enfiada no coração enquanto ele está incapacitado em seu local de descanso o deixa paralisado até a estaca ser removida.
+- Água corrente: sofre 20 de dano de ácido se terminar o turno em água corrente.
+- Luz solar: sofre 20 de dano radiante ao começar o turno sob luz solar e tem desvantagem nas jogadas de ataque e testes de habilidade enquanto permanecer sob ela.
+- Proibição: não pode entrar em uma residência sem ser convidado por um dos ocupantes.
+- Dano radiante ou dano de água benta também interrompe sua Regeneração até o início do próximo turno.";2;2;2;n/a;
+R100;Quais são as regras para Ações Míticas de monstros chefes?;Não existe nos três livros.;"Não encontrei regras para “Ações Míticas” no Livro do Jogador, no Guia do Mestre ou no Manual dos Monstros.
+
+Esses livros apresentam as seguintes regras relacionadas a monstros chefes:
+
+- Ações lendárias: uma criatura lendária pode realizar um número limitado de ações especiais fora do próprio turno, normalmente ao fim do turno de outra criatura. Ela recupera as ações lendárias usadas no início do próprio turno.
+- Ações de covil: uma criatura lendária em seu covil pode usar ações especiais no turno 20 da iniciativa, ignorando empates.
+- Efeitos regionais: algumas criaturas lendárias alteram a região ao redor de seu covil por meios sobrenaturais.
+
+As regras de “Ações Míticas”, nas quais um monstro muda de estado ou ganha novas capacidades após ser derrotado ou alcançar uma condição específica, não estão nesses três livros. ҡар";n/a;2;2;sim;

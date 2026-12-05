@@ -14,6 +14,67 @@ public static class LeitorCsv
     /// </summary>
     public const char Separador = ';';
 
+    /// <summary>
+    /// O "CSV UTF-8" do Excel vem com BOM e cai no primeiro caso. O "CSV" simples vem em Windows-1252,
+    /// que não é UTF-8 válido quando há acento: lido como UTF-8, viraria "?" sem aviso nenhum.
+    /// </summary>
+    public static string LerArquivo(string caminho, ProblemasGabarito problemas)
+    {
+        // Compartilhado: com o CSV aberto no Excel, o File.ReadAllBytes falha com "being used by
+        // another process". Lê o que está salvo no disco, não o que está na tela do Excel.
+        byte[] bytes;
+        using (var arquivo = new FileStream(caminho, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+        using (var memoria = new MemoryStream())
+        {
+            arquivo.CopyTo(memoria);
+            bytes = memoria.ToArray();
+        }
+
+        var utf8Estrito = new UTF8Encoding(false, true);
+
+        try
+        {
+            string texto = utf8Estrito.GetString(bytes);
+            return texto.TrimStart('﻿');
+        }
+        catch (DecoderFallbackException)
+        {
+            problemas.AdicionarAviso(1, "o arquivo não está em UTF-8; lido como Latin-1. No Excel, salve como \"CSV UTF-8\".");
+            return Encoding.Latin1.GetString(bytes);
+        }
+    }
+
+    /// <summary>
+    /// Grava com BOM, que é o que faz o Excel abrir em UTF-8 com os acentos certos. Campo com
+    /// separador, aspas ou quebra de linha vai entre aspas.
+    /// </summary>
+    public static void Escrever(string caminho, List<List<string>> linhas)
+    {
+        var texto = new StringBuilder();
+        foreach (List<string> linha in linhas)
+        {
+            for (int i = 0; i < linha.Count; i++)
+            {
+                if (i > 0)
+                {
+                    texto.Append(Separador);
+                }
+
+                string campo = linha[i];
+                if (campo.IndexOfAny(new[] { Separador, '"', '\n', '\r' }) >= 0)
+                {
+                    campo = "\"" + campo.Replace("\"", "\"\"") + "\"";
+                }
+
+                texto.Append(campo);
+            }
+
+            texto.Append("\r\n");
+        }
+
+        File.WriteAllText(caminho, texto.ToString(), new UTF8Encoding(true));
+    }
+
     /// <summary>Cada linha com o número dela no arquivo (a primeira é 1), para as mensagens de erro.</summary>
     public static List<LinhaCsv> Ler(string conteudo)
     {

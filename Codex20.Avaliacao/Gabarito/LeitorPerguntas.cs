@@ -30,7 +30,7 @@ public static class LeitorPerguntas
 
     public static List<PerguntaAvaliacao> Ler(string caminho, ProblemasGabarito problemas)
     {
-        string conteudo = LerTexto(caminho, problemas);
+        string conteudo = LeitorCsv.LerArquivo(caminho, problemas);
         List<LinhaCsv> linhas = LeitorCsv.Ler(conteudo);
         var perguntas = new List<PerguntaAvaliacao>();
 
@@ -69,36 +69,6 @@ public static class LeitorPerguntas
         }
 
         return perguntas;
-    }
-
-    /// <summary>
-    /// O "CSV UTF-8" do Excel vem com BOM e cai no primeiro caso. O "CSV" simples vem em Windows-1252,
-    /// que não é UTF-8 válido quando há acento: lido como UTF-8, viraria "?" sem aviso nenhum.
-    /// </summary>
-    private static string LerTexto(string caminho, ProblemasGabarito problemas)
-    {
-        // Compartilhado: com o CSV aberto no Excel, o File.ReadAllBytes falha com "being used by
-        // another process". Lê o que está salvo no disco, não o que está na tela do Excel.
-        byte[] bytes;
-        using (var arquivo = new FileStream(caminho, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
-        using (var memoria = new MemoryStream())
-        {
-            arquivo.CopyTo(memoria);
-            bytes = memoria.ToArray();
-        }
-
-        var utf8Estrito = new UTF8Encoding(false, true);
-
-        try
-        {
-            string texto = utf8Estrito.GetString(bytes);
-            return texto.TrimStart('﻿');
-        }
-        catch (DecoderFallbackException)
-        {
-            problemas.AdicionarAviso(1, "o arquivo não está em UTF-8; lido como Latin-1. No Excel, salve como \"CSV UTF-8\".");
-            return Encoding.Latin1.GetString(bytes);
-        }
     }
 
     private static Dictionary<string, int> LerCabecalho(LinhaCsv cabecalho, ProblemasGabarito problemas)

@@ -7,14 +7,13 @@ using Codex20.Geracao;
 namespace Codex20.Api.Servicos;
 
 /// <summary>
-/// O RAG como o App o usa: sempre a busca híbrida (RRF) com 8 trechos, a melhor na avaliação.
+/// O RAG como o App o usa: sempre a busca por cosseno com 8 trechos, a melhor na avaliação.
 /// Diferente do Painel, aqui não há escolha de estratégia nem "abre sem credenciais": sem elas a Api
 /// não tem o que fazer, então falha já na subida.
 /// </summary>
 public class ServicoConsulta
 {
     private readonly ArmazenamentoVetorialSqlite armazenamento;
-    private readonly IndiceTextualFts5 indiceTextual;
     private readonly IEstrategiaBusca estrategia;
     private readonly PipelineRag pipeline;
     private readonly ILogger<ServicoConsulta> logger;
@@ -29,12 +28,7 @@ public class ServicoConsulta
         this.logger = logger;
 
         armazenamento = new ArmazenamentoVetorialSqlite(CaminhosDados.Banco(), "chunks");
-        // Mesmo arquivo: o índice léxico é outra virtual table ao lado da vec0.
-        indiceTextual = new IndiceTextualFts5(CaminhosDados.Banco(), "chunks_fts");
-
-        var cosseno = new EstrategiaBuscaCosseno(armazenamento, new GeradorEmbeddingAzureOpenAI(configuracao));
-        var bm25 = new EstrategiaBuscaBm25(indiceTextual);
-        estrategia = new EstrategiaBuscaRrf(new List<IEstrategiaBusca> { cosseno, bm25 });
+        estrategia = new EstrategiaBuscaCosseno(armazenamento, new GeradorEmbeddingAzureOpenAI(configuracao));
 
         pipeline = new PipelineRag(new GeradorRespostaAzureOpenAI(configuracao));
         limiteDiario = configuracao.GetValue("Consulta:LimiteDiario", 200);
@@ -47,7 +41,6 @@ public class ServicoConsulta
     public async Task PrepararAsync()
     {
         await armazenamento.PrepararAsync();
-        await indiceTextual.PrepararAsync();
     }
 
     /// <summary>

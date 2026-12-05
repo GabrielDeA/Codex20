@@ -421,32 +421,8 @@ public class RelatorioMetricas
                 linha.Append(posicao is null ? " — |" : $" {posicao} |");
             }
 
-            bool isNosTrechos = false;
-            bool isCitou = false;
-            foreach (RegistroGeracao geracao in registro.Geracoes)
-            {
-                if (geracao.Modo != RegistroGeracao.ModoComRag || geracao.Rodada != 1)
-                {
-                    continue;
-                }
-
-                foreach (RegistroTrecho trecho in geracao.Trechos)
-                {
-                    if (trecho.IsReferencia)
-                    {
-                        isNosTrechos = true;
-                    }
-                }
-
-                foreach (Guid chunkId in geracao.ChunksCitados)
-                {
-                    if (registro.ChunksReferencia.Contains(chunkId))
-                    {
-                        isCitou = true;
-                    }
-                }
-            }
-
+            bool isNosTrechos = CalculadoraMetricas.IsReferenciaNosTrechos(registro);
+            bool isCitou = CalculadoraMetricas.IsCitouReferencia(registro);
             linha.Append($" {(isNosTrechos ? "sim" : "não")} | {(isCitou ? "sim" : "não")} |");
             texto.AppendLine(linha.ToString());
         }

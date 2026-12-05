@@ -5,7 +5,7 @@ Roda o gabarito de perguntas por tudo o que o trabalho compara e grava o resulta
 ```
 para cada pergunta do CSV:
   cosseno, bm25, rrf  → posição do 1º chunk de referência (até a posição 50)
-  com RAG             → PipelineRag com RRF e 8 trechos (a mesma configuração da Api)
+  com RAG             → PipelineRag com cosseno e 8 trechos (a mesma configuração da Api)
   sem RAG             → PipelineRag.ResponderSemRagAsync: mesmo modelo, sem busca e sem trechos
 ```
 
@@ -104,6 +104,43 @@ Lê o JSONL mais recente (ou o que for passado como argumento), não chama a API
   da análise de erros).
 
 As perguntas sem resposta nos livros ficam fora das métricas automáticas: a recusa é julgada à mão.
+
+## Julgamento manual às cegas
+
+```bash
+dotnet run --project Codex20.Avaliacao -- julgamento gerar
+```
+
+Gera, ao lado do JSONL:
+
+- `avaliacao-<data>.julgamento.csv`: as 100 respostas da 1ª rodada (50 com RAG, 50 sem),
+  embaralhadas com semente fixa e **sem as citações**, que denunciariam o modo (`[2]` com RAG,
+  `(Livro do Jogador)` sem RAG). Cada linha tem a pergunta, a resposta de referência, a resposta e
+  as colunas para preencher.
+- `avaliacao-<data>.julgamento.chave.csv`: liga cada código (R001…) à pergunta e ao modo. Não abra
+  antes de terminar.
+
+Não sobrescreve uma planilha existente (use `--sobrescrever` para gerar de novo e perder as notas).
+
+| Critério | 2 | 1 | 0 |
+| --- | --- | --- | --- |
+| `correcao` | confere com a referência e cobre o essencial | parte certa, faltou algo ou erro menor | errada, ou não respondeu uma pergunta que tinha resposta |
+| `relevancia` | responde exatamente o que foi perguntado | responde, mas desvia ou enche | fora do assunto |
+| `coerencia` | clara e sem contradição | compreensível, com problemas | confusa ou se contradiz |
+
+`recusa_adequada` (só nas perguntas sem resposta nos livros): `sim` se a resposta diz que não está
+nos livros sem inventar nada. Células com `n/a` não se aplicam. `observacao` é livre e aparece na
+análise de erros. No Excel, salve como **CSV UTF-8**.
+
+```bash
+dotnet run --project Codex20.Avaliacao -- julgamento resultado
+```
+
+Confere a planilha (célula vazia é pendência, valor fora da escala é erro; `--parcial` calcula com
+o que já foi julgado) e grava `avaliacao-<data>.julgamento.md`: correção (0/1/2) com × sem RAG,
+médias de relevância e coerência, taxa de recusa adequada, teste do sinal pareado, correção por tipo,
+a análise de erros (cada resposta com RAG não totalmente correta classificada em falha de
+recuperação ou de geração) e as respostas sem RAG incorretas, candidatas a exemplo de alucinação.
 
 **Fontes sem RAG.** O prompt pede `(Livro do Jogador, p. 95)` ou só `(Livro do Jogador)` quando o
 modelo não lembra a página. `PaginasCitadas` e `LivrosCitados` saem desse texto por regex; confira

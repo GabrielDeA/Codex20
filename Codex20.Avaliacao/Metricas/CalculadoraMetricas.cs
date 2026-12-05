@@ -23,6 +23,59 @@ public static class CalculadoraMetricas
         throw new InvalidOperationException($"A pergunta {registro.Id} não tem a estratégia {estrategia} no JSONL.");
     }
 
+    /// <summary>A geração com RAG (1ª rodada) recebeu algum chunk de referência entre os trechos.</summary>
+    public static bool IsReferenciaNosTrechos(RegistroPergunta registro)
+    {
+        RegistroGeracao? geracao = GeracaoComRag(registro);
+        if (geracao is null)
+        {
+            return false;
+        }
+
+        foreach (RegistroTrecho trecho in geracao.Trechos)
+        {
+            if (trecho.IsReferencia)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /// <summary>A resposta com RAG (1ª rodada) citou algum chunk de referência.</summary>
+    public static bool IsCitouReferencia(RegistroPergunta registro)
+    {
+        RegistroGeracao? geracao = GeracaoComRag(registro);
+        if (geracao is null)
+        {
+            return false;
+        }
+
+        foreach (Guid chunkId in geracao.ChunksCitados)
+        {
+            if (registro.ChunksReferencia.Contains(chunkId))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static RegistroGeracao? GeracaoComRag(RegistroPergunta registro)
+    {
+        foreach (RegistroGeracao geracao in registro.Geracoes)
+        {
+            if (geracao.Modo == RegistroGeracao.ModoComRag && geracao.Rodada == 1)
+            {
+                return geracao;
+            }
+        }
+
+        return null;
+    }
+
     public static bool IsHit(int? posicao, int k)
     {
         return posicao is not null && posicao <= k;

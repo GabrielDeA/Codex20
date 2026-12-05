@@ -3,6 +3,7 @@ using System.Text;
 using System.Text.Json;
 using Codex20.Avaliacao;
 using Codex20.Avaliacao.Gabarito;
+using Codex20.Avaliacao.Julgamento;
 using Codex20.Avaliacao.Metricas;
 using Codex20.Avaliacao.Registros;
 using Codex20.Core.Busca;
@@ -28,6 +29,10 @@ if (args.Length < 1)
           localizar "texto"     lista os chunks que contêm o texto, sem ranquear (para montar o gabarito)
           metricas [ARQUIVO]    calcula Hit@k, MRR, P/R/F1 e desempenho de um JSONL (default: o mais recente)
                                 e grava <arquivo>.metricas.md ao lado dele; não chama a API
+          julgamento gerar [ARQUIVO]
+                                monta a planilha do julgamento às cegas (<arquivo>.julgamento.csv) e a chave
+          julgamento resultado [ARQUIVO]
+                                lê a planilha preenchida e grava <arquivo>.julgamento.md
 
         Opções:
           --perguntas CAMINHO   CSV de perguntas (default Codex20.Avaliacao/Dados/perguntas.csv)
@@ -36,6 +41,8 @@ if (args.Length < 1)
           --profundidade N      rodar: até que posição procurar o chunk de referência (default 50)
           --continuar ARQUIVO   rodar: acrescenta a um JSONL já começado, pulando as perguntas que ele tem
           --livro NOME          localizar: só num livro (jogador, mestre, monstro)
+          --sobrescrever        julgamento gerar: substitui uma planilha que já existe (perde as notas dela)
+          --parcial             julgamento resultado: calcula com as respostas já julgadas, mesmo faltando algumas
         """);
     return 1;
 }
@@ -66,6 +73,90 @@ if (comando == "metricas")
 
     Console.WriteLine(markdown);
     Console.WriteLine($"[metricas] gravado em {caminhoRelatorio}");
+    return 0;
+}
+
+if (comando == "julgamento")
+{
+    string acao = args.Length > 1 ? args[1].ToLowerInvariant() : string.Empty;
+    if (acao != "gerar" && acao != "resultado")
+    {
+        Console.Error.WriteLine("Uso: julgamento gerar|resultado [ARQUIVO.jsonl]");
+        return 1;
+    }
+
+    string? caminhoJsonl = args.Length > 2 && !args[2].StartsWith("--") ? Path.GetFullPath(args[2]) : ArquivosAvaliacao.JsonlMaisRecente();
+    if (caminhoJsonl is null || !File.Exists(caminhoJsonl))
+    {
+        Console.Error.WriteLine($"JSONL não encontrado: {caminhoJsonl ?? ArquivosAvaliacao.PastaResultados()}");
+        return 1;
+    }
+
+    List<RegistroPergunta> registros = ArquivosAvaliacao.LerRegistros(caminhoJsonl);
+
+    if (acao == "gerar")
+    {
+        string caminhoPlanilha = PlanilhaJulgamento.CaminhoPlanilha(caminhoJsonl);
+        if (File.Exists(caminhoPlanilha) && !args.Contains("--sobrescrever"))
+        {
+            Console.Error.WriteLine($"A planilha já existe e pode ter notas: {caminhoPlanilha}");
+            Console.Error.WriteLine("Para gerar de novo e perder o que foi preenchido, use --sobrescrever.");
+            return 1;
+        }
+
+        var problemasPerguntas = new ProblemasGabarito();
+        List<PerguntaAvaliacao> perguntasCsv = LeitorPerguntas.Ler(caminhoPerguntas, problemasPerguntas);
+        ImprimirProblemas(problemasPerguntas);
+        if (!problemasPerguntas.IsValido)
+        {
+            return 1;
+        }
+
+        int quantidade = PlanilhaJulgamento.Gerar(caminhoJsonl, registros, perguntasCsv);
+        Console.WriteLine($"[julgamento] {quantidade} respostas embaralhadas, sem citações, em {caminhoPlanilha}");
+        Console.WriteLine($"[julgamento] a chave (não abra antes de terminar) está em {PlanilhaJulgamento.CaminhoChave(caminhoJsonl)}");
+        Console.WriteLine("""
+
+            Escala (0 a 2):
+              correcao    2 confere com a referência e cobre o essencial · 1 parte certa, faltou algo ou erro menor
+                          · 0 errada, ou não respondeu uma pergunta que tinha resposta
+              relevancia  2 responde exatamente o que foi perguntado · 1 responde, mas desvia ou enche · 0 fora do assunto
+              coerencia   2 clara e sem contradição · 1 compreensível, com problemas · 0 confusa ou se contradiz
+              recusa_adequada (só nas sem resposta nos livros): sim se diz que não está nos livros sem inventar nada
+            Células com n/a não se aplicam a essa resposta. Salve como "CSV UTF-8 (delimitado por vírgulas)".
+            """);
+        return 0;
+    }
+
+    var problemasJulgamento = new ProblemasGabarito();
+    var pendencias = new List<string>();
+    List<NotaJulgamento> notas = LeitorJulgamento.Ler(caminhoJsonl, registros, problemasJulgamento, pendencias);
+    ImprimirProblemas(problemasJulgamento);
+    if (!problemasJulgamento.IsValido)
+    {
+        return 1;
+    }
+
+    if (pendencias.Count > 0)
+    {
+        Console.WriteLine($"[julgamento] {pendencias.Count} célula(s) sem nota, em {notas.Count} resposta(s) completas de {registros.Count * 2}:");
+        for (int i = 0; i < pendencias.Count && i < 15; i++)
+        {
+            Console.WriteLine($"  {pendencias[i]}");
+        }
+
+        if (!args.Contains("--parcial"))
+        {
+            Console.WriteLine("Termine a planilha, ou use --parcial para ver o resultado do que já foi julgado.");
+            return 1;
+        }
+    }
+
+    string markdownJulgamento = new RelatorioJulgamento(registros, notas).Montar(Path.GetFileName(caminhoJsonl));
+    string caminhoRelatorioJulgamento = Path.ChangeExtension(caminhoJsonl, ".julgamento.md");
+    File.WriteAllText(caminhoRelatorioJulgamento, markdownJulgamento, new UTF8Encoding(false));
+    Console.WriteLine(markdownJulgamento);
+    Console.WriteLine($"[julgamento] gravado em {caminhoRelatorioJulgamento}");
     return 0;
 }
 
@@ -229,7 +320,7 @@ var cosseno = new EstrategiaBuscaCosseno(armazenamento, geradorEmbedding);
 var bm25 = new EstrategiaBuscaBm25(indiceTextual);
 var rrf = new EstrategiaBuscaRrf(new List<IEstrategiaBusca> { cosseno, bm25 });
 var pipeline = new PipelineRag(geradorResposta);
-var executor = new ExecutorAvaliacao(new List<IEstrategiaBusca> { cosseno, bm25, rrf }, rrf, pipeline,
+var executor = new ExecutorAvaliacao(new List<IEstrategiaBusca> { cosseno, bm25, rrf }, cosseno, pipeline,
     profundidade, QuantidadeTrechos, repeticoes);
 
 string caminhoSaida;
@@ -267,7 +358,7 @@ else
         DataHora = DateTime.Now,
         Modelo = pipeline.Modelo,
         ModeloEmbedding = geradorEmbedding.Modelo,
-        EstrategiaGeracao = rrf.Nome,
+        EstrategiaGeracao = cosseno.Nome,
         QuantidadeTrechos = QuantidadeTrechos,
         Profundidade = profundidade,
         Repeticoes = repeticoes,

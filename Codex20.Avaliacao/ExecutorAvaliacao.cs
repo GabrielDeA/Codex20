@@ -21,7 +21,7 @@ public class ExecutorAvaliacao
     private readonly int repeticoes;
 
     /// <param name="estrategias">As que entram na comparação de recuperação.</param>
-    /// <param name="estrategiaGeracao">A que alimenta a geração com RAG (RRF, como na Api).</param>
+    /// <param name="estrategiaGeracao">A que alimenta a geração com RAG (cosseno, como na Api).</param>
     /// <param name="profundidade">
     /// Até onde procurar o chunk de referência no ranking. Fundo de propósito: "fora do top 8" e "13º"
     /// contam igual no Hit@8, mas não na análise de erros.
