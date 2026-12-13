@@ -361,3 +361,5 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# Dados dos livros (PDFs, JSON, Markdown, chunks, vetores) ficam fora do repo
+Codex20.Ingestion/Data/
