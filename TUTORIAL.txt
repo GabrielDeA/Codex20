@@ -1,0 +1,587 @@
+===================================================================================================
+CODEX20 - TUTORIAL DE EXECUÇÃO
+Assistente de consulta às regras de Dungeons & Dragons 5ª edição com RAG
+(Livro do Jogador, Guia do Mestre e Manual dos Monstros, edição em português)
+===================================================================================================
+
+Este tutorial leva do zero até o sistema funcionando: criação dos recursos no Azure, configuração
+das chaves com user-secrets, conversão dos livros em PDF, chunking, embeddings, testes no Painel,
+exposição da Api na internet e, por fim, a avaliação.
+
+Todos os comandos são para o PowerShell (Windows) e, salvo indicação, devem ser executados na
+RAIZ do repositório (a pasta que contém o Codex20.sln).
+
+Conteúdo
+  0. Visão geral
+  1. Pré-requisitos
+  2. Obter o código e compilar
+  3. Criar os recursos no Azure
+  4. Configurar as chaves (user-secrets)
+  5. Converter os livros (PDF -> Markdown)
+  6. Chunking
+  7. Embeddings e índice BM25
+  8. Testar no Painel
+  9. Rodar a Api e o App localmente
+ 10. Expor a Api na internet (Tailscale Funnel)
+ 11. Avaliação
+ 12. Solução de problemas
+
+
+---------------------------------------------------------------------------------------------------
+0. VISÃO GERAL
+---------------------------------------------------------------------------------------------------
+
+Fluxo dos dados:
+
+  PDF do livro
+    -> [Codex20.Ingestion]  Azure AI Document Intelligence (modelo prebuilt-layout)
+    -> Markdown (RESULTADO_<livro>.md), revisado à mão
+    -> [Painel ou Codex20.Chunking.Playground]  chunking por entidade (monstro, magia, item mágico)
+    -> <livro>.chunks.json
+    -> [Painel ou Codex20.Embeddings.Playground]  Azure OpenAI (text-embedding-3-large)
+    -> embeddings.db  (SQLite + sqlite-vec, com o índice BM25 do FTS5 no mesmo arquivo)
+    -> [Codex20.Api]  busca por cosseno (8 trechos) + modelo de linguagem -> resposta com fontes
+    -> [Codex20.App]  webApp (PWA) que o usuário final abre no celular ou no navegador
+
+Projetos da solução:
+
+  Codex20.Core                   Chunking, pré-processamento, estratégias de busca e o pipeline RAG.
+  Codex20.Ingestion              Console: converte um PDF em Markdown/JSON pelo Document Intelligence.
+  Codex20.Chunking.Playground    Console: roda o chunking de um livro e grava o .chunks.json.
+  Codex20.Embeddings             Gerador de embeddings, vector store (sqlite-vec) e índice BM25.
+  Codex20.Embeddings.Playground  Console: gera embeddings, monta o índice BM25 e faz buscas.
+  Codex20.Geracao                Gerador de respostas (Azure OpenAI, API de Chat Completions).
+  Codex20.Painel                 Interface web local (Blazor Server) para chunking, embeddings,
+                                 busca e perguntas. Substitui os dois Playgrounds no uso diário.
+  Codex20.Contratos              Objetos trocados entre a Api e o App.
+  Codex20.Api                    API ASP.NET Core (POST /api/consultas) que também serve o App.
+  Codex20.App                    webApp do usuário final (Blazor WebAssembly, instalável como PWA).
+  Codex20.Avaliacao              Console: avaliação da busca e da geração com o gabarito de perguntas.
+
+Todos os arquivos de dados ficam em Codex20.Ingestion\Data (essa pasta não é versionada):
+
+  Codex20.Ingestion\Data\PDF\        os PDFs dos livros (sugestão de lugar; o código não exige)
+  Codex20.Ingestion\Data\Markdown\   RESULTADO_LivroDoJogador.md, RESULTADO_GuiaDoMestre.md,
+                                     RESULTADO_manualMonstro.md
+  Codex20.Ingestion\Data\Json\       resultado bruto do Document Intelligence (só para consulta)
+  Codex20.Ingestion\Data\Chunks\     jogador.chunks.json, mestre.chunks.json, monstro.chunks.json
+  Codex20.Ingestion\Data\Vetores\    embeddings.db
+
+Os programas acham essa pasta subindo a partir da pasta do executável até encontrar a pasta
+Codex20.Ingestion. Por isso eles precisam rodar de dentro da pasta do repositório.
+
+ATALHO: os livros e os dados gerados a partir deles não acompanham o repositório (direitos
+autorais). Se você recebeu a pasta "Data" já processada, copie-a para Codex20.Ingestion\Data,
+configure as chaves da etapa 4 (o bloco do Azure OpenAI é suficiente) e pule direto para a etapa 8.
+
+
+---------------------------------------------------------------------------------------------------
+1. PRÉ-REQUISITOS
+---------------------------------------------------------------------------------------------------
+
+  - Windows 10 ou 11 (ambiente em que o projeto foi desenvolvido e testado).
+  - .NET SDK 10 ou mais recente: https://dotnet.microsoft.com/download
+    Confira com:
+        dotnet --version
+  - Uma assinatura do Azure com permissão para criar recursos de IA.
+  - Os PDFs dos três livros, na edição em português. Eles não fazem parte do repositório.
+  - Opcional: Visual Studio 2026 ou VS Code com C# Dev Kit.
+  - Opcional, para a etapa 10: uma conta no Tailscale (gratuita) e o cliente instalado.
+
+O comando "dotnet user-secrets" já vem com o SDK; não é preciso instalar nada a mais.
+
+
+---------------------------------------------------------------------------------------------------
+2. OBTER O CÓDIGO E COMPILAR
+---------------------------------------------------------------------------------------------------
+
+Coloque o repositório numa pasta qualquer, abra o PowerShell na raiz dele e compile:
+
+    dotnet build Codex20.sln
+
+O resultado esperado é "Compilação com êxito" e 0 erros. Avisos de vulnerabilidade de pacotes
+(NU1903) não impedem a execução.
+
+
+---------------------------------------------------------------------------------------------------
+3. CRIAR OS RECURSOS NO AZURE
+---------------------------------------------------------------------------------------------------
+
+São dois recursos. Anote o endpoint e a chave de cada um: eles entram na etapa 4.
+
+3.1 Azure AI Document Intelligence (conversão dos PDFs)
+
+  1. No portal (https://portal.azure.com): Criar um recurso -> "Document Intelligence".
+  2. Escolha assinatura, grupo de recursos, região e um nome.
+  3. Tipo de preço: S0 (Standard). O gratuito (F0) só analisa as duas primeiras páginas de cada
+     documento, o que não serve para livros inteiros.
+  4. Depois de criado, abra o recurso -> "Chaves e Ponto de Extremidade" e copie:
+       - o Ponto de Extremidade (ex.: https://<nome>.cognitiveservices.azure.com/)
+       - a CHAVE 1
+  O custo é cobrado por página analisada com o modelo prebuilt-layout; os três livros somam pouco
+  mais de mil páginas. Confira o preço atual na página de preços do serviço antes de rodar.
+
+3.2 Azure OpenAI no Microsoft Foundry (embeddings e geração)
+
+  1. Em https://ai.azure.com, crie (ou abra) um recurso do Azure OpenAI / Foundry.
+  2. Na página do recurso, copie o endpoint (ex.: https://<recurso>.openai.azure.com/) e a chave.
+  3. Crie dois deployments (Modelos + pontos de extremidade -> Implantar modelo):
+       a) text-embedding-3-large. É obrigatório que o modelo gere vetores de 3072 dimensões: o
+          banco foi criado com esse tamanho (ArmazenamentoVetorialSqlite.Dimensoes). Outro
+          tamanho exige mudar a constante e recriar o banco.
+       b) Um modelo de chat. No trabalho foi usado o gpt-5.6-luna (tipo Global Standard). Qualquer
+          modelo do Foundry compatível com Chat Completions funciona.
+  4. Anote o NOME de cada deployment (é o nome que você deu ao implantar, não necessariamente o
+     nome do modelo).
+
+  Referência de custo: gerar os embeddings dos 3.185 chunks dos três livros custa poucos centavos
+  de dólar. Cada pergunta respondida custa os tokens do modelo de chat.
+
+
+---------------------------------------------------------------------------------------------------
+4. CONFIGURAR AS CHAVES (USER-SECRETS)
+---------------------------------------------------------------------------------------------------
+
+Nenhuma chave fica no repositório. Elas são guardadas com o "dotnet user-secrets", que grava um
+arquivo secrets.json no perfil do usuário do Windows:
+
+    %APPDATA%\Microsoft\UserSecrets\<UserSecretsId>\secrets.json
+
+Existem dois grupos de secrets, porque os projetos usam dois UserSecretsId:
+
+  - Codex20.Ingestion (sozinho): credenciais do Document Intelligence.
+  - Codex20.Painel, Codex20.Api, Codex20.Embeddings.Playground e Codex20.Avaliacao: os quatro
+    compartilham o mesmo UserSecretsId. Basta configurar uma vez, em qualquer um deles. Os exemplos
+    abaixo usam --project Codex20.Painel.
+
+Também é possível usar variáveis de ambiente no lugar dos secrets: troque ":" por "__"
+(ex.: AzureOpenAI__Key).
+
+4.1 Document Intelligence (só para a etapa 5)
+
+    dotnet user-secrets set "AzureDocumentIntelligence:Endpoint" "https://<nome>.cognitiveservices.azure.com/" --project Codex20.Ingestion
+
+    dotnet user-secrets set "AzureDocumentIntelligence:Key" "<sua-chave-do-document-intelligence>" --project Codex20.Ingestion
+
+4.2 Azure OpenAI (embeddings e geração)
+
+    dotnet user-secrets set "AzureOpenAI:Endpoint" "https://<recurso>.openai.azure.com/" --project Codex20.Painel
+
+    dotnet user-secrets set "AzureOpenAI:Key" "<sua-chave-do-azure-openai>" --project Codex20.Painel
+
+    dotnet user-secrets set "AzureOpenAI:DeploymentEmbedding" "<nome-do-deployment-de-embedding>" --project Codex20.Painel
+
+    dotnet user-secrets set "AzureOpenAI:DeploymentChat" "<nome-do-deployment-de-chat>" --project Codex20.Painel
+
+  Opcional, só para modelos de raciocínio (família GPT-5); valores: minimal, low, medium, high.
+  No trabalho foi usado "low":
+
+    dotnet user-secrets set "AzureOpenAI:EsforcoRaciocinio" "low" --project Codex20.Painel
+
+  ATENÇÃO: com um modelo sem raciocínio, NÃO configure esse valor (ou remova-o), porque o modelo
+  recusa o parâmetro:
+
+    dotnet user-secrets remove "AzureOpenAI:EsforcoRaciocinio" --project Codex20.Painel
+
+4.3 Chave de acesso da Api (obrigatória para a Api subir)
+
+  É um código inventado por você. Quem usa o webApp precisa dele; sem ele, a Api recusa as
+  perguntas. Isso evita que qualquer pessoa com o endereço gaste os tokens da sua assinatura.
+  Use um valor difícil de adivinhar, por exemplo gerado assim:
+
+    [guid]::NewGuid().ToString("N")
+
+  e grave:
+
+    dotnet user-secrets set "Consulta:ChaveAcesso" "<sua-chave-de-acesso>" --project Codex20.Api
+
+  Limites opcionais (os valores abaixo já são o padrão):
+
+    dotnet user-secrets set "Consulta:LimiteDiario" "200" --project Codex20.Api
+
+    dotnet user-secrets set "Consulta:LimitePorMinuto" "5" --project Codex20.Api
+
+  LimiteDiario é o total de perguntas por dia, somando todos os usuários; ele fica em memória e
+  zera quando a Api reinicia. LimitePorMinuto é por endereço IP.
+
+4.4 Conferir
+
+    dotnet user-secrets list --project Codex20.Painel
+
+    dotnet user-secrets list --project Codex20.Ingestion
+
+Resumo das chaves:
+
+  Chave                                   Projeto          Obrigatória para
+  --------------------------------------  ---------------  -------------------------------------
+  AzureDocumentIntelligence:Endpoint      Ingestion        etapa 5
+  AzureDocumentIntelligence:Key           Ingestion        etapa 5
+  AzureOpenAI:Endpoint                    Painel (grupo)   etapas 7 a 11
+  AzureOpenAI:Key                         Painel (grupo)   etapas 7 a 11
+  AzureOpenAI:DeploymentEmbedding         Painel (grupo)   etapas 7 a 11
+  AzureOpenAI:DeploymentChat              Painel (grupo)   perguntas (Painel, Api, Avaliação)
+  AzureOpenAI:EsforcoRaciocinio           Painel (grupo)   opcional
+  Consulta:ChaveAcesso                    Api (grupo)      etapas 9 e 10
+  Consulta:LimiteDiario                   Api (grupo)      opcional (padrão 200)
+  Consulta:LimitePorMinuto                Api (grupo)      opcional (padrão 5)
+
+
+---------------------------------------------------------------------------------------------------
+5. CONVERTER OS LIVROS (PDF -> MARKDOWN)
+---------------------------------------------------------------------------------------------------
+
+5.1 Nome dos arquivos
+
+  O restante do pipeline procura os Markdown por nome fixo. Nomeie os PDFs exatamente assim:
+
+    LivroDoJogador.pdf   (livro "jogador")
+    GuiaDoMestre.pdf     (livro "mestre")
+    manualMonstro.pdf    (livro "monstro")
+
+  e coloque-os, por exemplo, em Codex20.Ingestion\Data\PDF\.
+
+5.2 Rodar a conversão
+
+  A Ingestion grava a saída na pasta "Data" do DIRETÓRIO ATUAL, então entre na pasta do projeto
+  antes de rodar. Um livro por vez (cada um leva alguns minutos):
+
+    cd Codex20.Ingestion
+
+    dotnet run --no-launch-profile -- "Data\PDF\LivroDoJogador.pdf"
+
+    dotnet run --no-launch-profile -- "Data\PDF\GuiaDoMestre.pdf"
+
+    dotnet run --no-launch-profile -- "Data\PDF\manualMonstro.pdf"
+
+    cd ..
+
+  Cada execução cria:
+    Codex20.Ingestion\Data\Markdown\<nome>.md
+    Codex20.Ingestion\Data\Json\<nome>.json
+
+5.3 Renomear
+
+  Os outros programas esperam o prefixo RESULTADO_:
+
+    cd Codex20.Ingestion\Data\Markdown
+
+    Rename-Item LivroDoJogador.md RESULTADO_LivroDoJogador.md
+
+    Rename-Item GuiaDoMestre.md RESULTADO_GuiaDoMestre.md
+
+    Rename-Item manualMonstro.md RESULTADO_manualMonstro.md
+
+    cd ..\..\..
+
+  (Os .json podem receber o mesmo prefixo, por organização; o pipeline não os lê.)
+
+5.4 Revisão manual
+
+  O Markdown gerado pelo Document Intelligence passou por revisão à mão antes do chunking. A
+  principal correção foi nas fichas de criatura e blocos de regras que o serviço envolveu em
+  <figure>/<figcaption> (por exemplo Aarakocra, Lâmia, Cocatriz, Fogo-Fátuo): elas foram
+  convertidas em linhas de texto comuns, porque o pré-processador descarta blocos <figure>
+  inteiros. Sem essa revisão, essas entidades somem ou saem com nome errado.
+
+  Para conferir, rode o chunking (etapa 6) e veja a estatística "nome limpo" e as fronteiras
+  suspeitas; quando um nome sair errado, procure a causa no Markdown ao redor daquela entidade.
+
+
+---------------------------------------------------------------------------------------------------
+6. CHUNKING
+---------------------------------------------------------------------------------------------------
+
+Divide cada livro em chunks por entidade (um monstro, uma magia, um item mágico por chunk); o
+restante do texto é dividido por parágrafos/tokens. Não chama nenhuma API e não tem custo.
+
+Opção A - pelo Painel (recomendado)
+
+    dotnet run --project Codex20.Painel --launch-profile http
+
+  Abra http://localhost:5007. Na tela Chunking: escolha o livro -> "Rodar chunking" -> confira as
+  estatísticas e a lista de chunks -> "Salvar em <livro>.chunks.json". Repita para os três livros.
+  (Deixe os campos "Da linha"/"Até a linha" vazios: com recorte, o salvamento fica bloqueado.)
+
+Opção B - pela linha de comando
+
+    dotnet run --project Codex20.Chunking.Playground -c Release -- jogador --save
+
+    dotnet run --project Codex20.Chunking.Playground -c Release -- mestre --save
+
+    dotnet run --project Codex20.Chunking.Playground -c Release -- monstro --save
+
+  Opções úteis para inspecionar: --boundaries (fronteiras entre chunks), --sample N (N primeiras
+  entidades em detalhe), --slice A,B (só as linhas A a B do Markdown; não use com --save).
+
+Resultado: Codex20.Ingestion\Data\Chunks\<livro>.chunks.json. Com o Markdown revisado do trabalho
+foram 3.185 chunks (jogador 1.122, mestre 1.243, monstro 820).
+
+Observação: o Id de cada chunk é um hash do livro + texto. Qualquer mudança no Markdown ou nas
+regras de chunking muda os Ids, e o gabarito da avaliação (etapa 11) deixa de valer.
+
+
+---------------------------------------------------------------------------------------------------
+7. EMBEDDINGS E ÍNDICE BM25
+---------------------------------------------------------------------------------------------------
+
+Lê os .chunks.json, gera um vetor para cada chunk no Azure OpenAI e grava em
+Codex20.Ingestion\Data\Vetores\embeddings.db (o arquivo é criado se não existir). Gerar um livro
+substitui tudo o que havia daquele livro no banco.
+
+Precisa das chaves AzureOpenAI:Endpoint, Key e DeploymentEmbedding (etapa 4.2).
+
+Opção A - pelo Painel
+
+  Tela Embeddings: a tabela "Situação" compara JSON x banco por livro. Em "Gerar", escolha o livro
+  -> Gerar embeddings -> Confirmar. Depois, em "Índice BM25", clique em
+  "Indexar BM25 (os três livros)".
+
+Opção B - pela linha de comando
+
+  Teste barato primeiro (só 50 chunks):
+
+    dotnet run --project Codex20.Embeddings.Playground -c Release -- monstro --limite 50
+
+  Os três livros completos:
+
+    dotnet run --project Codex20.Embeddings.Playground -c Release -- jogador
+
+    dotnet run --project Codex20.Embeddings.Playground -c Release -- mestre
+
+    dotnet run --project Codex20.Embeddings.Playground -c Release -- monstro
+
+  Índice BM25 (não chama a API; um por livro):
+
+    dotnet run --project Codex20.Embeddings.Playground -c Release -- jogador --indexar-bm25
+
+    dotnet run --project Codex20.Embeddings.Playground -c Release -- mestre --indexar-bm25
+
+    dotnet run --project Codex20.Embeddings.Playground -c Release -- monstro --indexar-bm25
+
+  Busca de teste (comparando cosseno, BM25 e RRF lado a lado):
+
+    dotnet run --project Codex20.Embeddings.Playground -c Release -- monstro --buscar "pontos de vida do aarakocra" --comparar
+
+O índice BM25 só é usado pelas estratégias bm25 e rrf (Painel e Avaliação). A Api usa apenas a
+busca por cosseno, mas a Avaliação precisa do índice.
+
+
+---------------------------------------------------------------------------------------------------
+8. TESTAR NO PAINEL
+---------------------------------------------------------------------------------------------------
+
+    dotnet run --project Codex20.Painel --launch-profile http
+
+Abra http://localhost:5007.
+
+  - Busca: digite uma consulta, escolha a estratégia (cosseno, bm25 ou rrf) e veja os chunks
+    recuperados com a pontuação.
+  - Perguntar: faz a pergunta completa (busca + modelo de chat). Mostra a resposta com as citações
+    [n], os trechos enviados ao modelo, os tokens e o tempo. Precisa do AzureOpenAI:DeploymentChat.
+
+Sem as credenciais do Azure OpenAI o Painel abre normalmente; só as telas que dependem delas
+mostram o erro.
+
+Para parar, pressione Ctrl+C no PowerShell.
+
+
+---------------------------------------------------------------------------------------------------
+9. RODAR A API E O APP LOCALMENTE
+---------------------------------------------------------------------------------------------------
+
+A Api serve o App no mesmo endereço, então basta subir a Api:
+
+    dotnet run --project Codex20.Api --launch-profile http
+
+Abra no navegador, trocando <sua-chave-de-acesso> pelo valor da etapa 4.3:
+
+    http://localhost:5183/?chave=<sua-chave-de-acesso>
+
+O App guarda a chave no navegador e a remove da barra de endereço. Também é possível abrir só
+http://localhost:5183/ e digitar a chave no campo "Código de acesso".
+
+A Api também pode ser testada direto, sem o App. Exemplo em PowerShell:
+
+    Invoke-RestMethod -Method Post -Uri http://localhost:5183/api/consultas -ContentType "application/json" -Headers @{ "X-Chave-Acesso" = "<sua-chave-de-acesso>" } -Body '{ "pergunta": "Quantos pontos de vida tem um aarakocra?" }'
+
+(O arquivo Codex20.Api\Codex20.Api.http tem a mesma chamada para o Visual Studio.)
+
+A Api não sobe se faltar o Consulta:ChaveAcesso ou alguma credencial do Azure OpenAI: o erro
+aparece logo na inicialização, com o nome da chave que falta.
+
+
+---------------------------------------------------------------------------------------------------
+10. EXPOR A API NA INTERNET (TAILSCALE FUNNEL)
+---------------------------------------------------------------------------------------------------
+
+Para outras pessoas usarem o webApp (inclusive instalá-lo no celular como PWA), a Api precisa de
+um endereço público com HTTPS. No trabalho, a Api roda na própria máquina de desenvolvimento e o
+Tailscale Funnel cria esse endereço, com certificado automático.
+
+10.1 Publicar a Api em Release
+
+  A versão de depuração envia muitos arquivos e ferramentas de desenvolvimento, e o carregamento
+  pelo celular trava. Para uso externo, publique:
+
+    dotnet publish Codex20.Api -c Release
+
+  A saída fica em Codex20.Api\bin\Release\net10.0\publish\. Não mova essa pasta para fora do
+  repositório: a Api acha o banco subindo pelas pastas até encontrar Codex20.Ingestion.
+
+  Rode de DENTRO da pasta publish (os arquivos do App são servidos a partir dela):
+
+    cd Codex20.Api\bin\Release\net10.0\publish
+
+    dotnet Codex20.Api.dll --urls http://localhost:5183
+
+  A versão publicada roda como Production, mas continua lendo os mesmos user-secrets da etapa 4.
+  Deixe esse PowerShell aberto enquanto o sistema estiver no ar.
+
+10.2 Instalar e configurar o Tailscale
+
+  1. Instale o cliente: https://tailscale.com/download e entre com a sua conta.
+  2. No painel de administração (https://login.tailscale.com/admin), em DNS, ative "MagicDNS" e
+     "HTTPS Certificates".
+  3. A primeira vez que o Funnel for usado, o comando abaixo mostra um link para autorizar o Funnel
+     na rede (tailnet). Abra o link, aprove e rode o comando de novo.
+
+10.3 Ligar o Funnel
+
+  Em outro PowerShell:
+
+    tailscale funnel --bg 5183
+
+  O comando mostra o endereço público, no formato:
+
+    https://<nome-da-maquina>.<nome-da-tailnet>.ts.net/
+
+  Conferir o que está publicado:
+
+    tailscale funnel status
+
+  Desligar:
+
+    tailscale funnel reset
+
+10.4 Link de convite
+
+  Envie aos usuários:
+
+    https://<nome-da-maquina>.<nome-da-tailnet>.ts.net/?chave=<sua-chave-de-acesso>
+
+  Para trocar a chave (por exemplo, para cortar o acesso de todos), grave outra em
+  Consulta:ChaveAcesso e reinicie a Api; quem tinha a chave antiga volta a ver o campo
+  "Código de acesso".
+
+10.5 Instalar no celular (PWA)
+
+  - Android (Chrome): abra o link -> menu (três pontos) -> "Adicionar à tela inicial" -> "Instalar".
+    (A opção "Criar atalho" gera só um atalho, não o app instalado.)
+  - iPhone (Safari): abra o link -> Compartilhar -> "Adicionar à Tela de Início".
+
+  O PWA só funciona enquanto a Api e o Funnel estiverem ligados na máquina.
+
+10.6 Alternativa: ngrok
+
+  O ngrok também funciona ("ngrok http 5183"), mas a versão gratuita mostra uma página de aviso no
+  lugar do manifesto e dos ícones, o que impede a instalação do PWA. Por isso o trabalho usa o
+  Tailscale Funnel.
+
+
+---------------------------------------------------------------------------------------------------
+11. AVALIAÇÃO
+---------------------------------------------------------------------------------------------------
+
+O gabarito tem 50 perguntas em Codex20.Avaliacao\Dados\perguntas.csv (separador ";", UTF-8). Cada
+pergunta aponta os Ids dos chunks que contêm a resposta, então ele só vale para os .chunks.json
+gerados com o mesmo Markdown revisado e o mesmo código de chunking (ver etapa 6).
+
+Usa os mesmos secrets do Painel (etapa 4.2) e precisa do índice BM25 (etapa 7).
+Detalhes de cada comando e do formato do CSV estão em Codex20.Avaliacao\README.md.
+
+  1. Conferir o gabarito contra os chunks atuais (não chama a API):
+
+    dotnet run --project Codex20.Avaliacao -- validar
+
+  2. Teste barato com duas perguntas:
+
+    dotnet run --project Codex20.Avaliacao -- rodar --ids q01,q02
+
+  3. Avaliação completa (para cada pergunta: posição do chunk de referência no cosseno, no BM25 e
+     no RRF, e uma resposta com RAG e outra sem RAG):
+
+    dotnet run --project Codex20.Avaliacao -- rodar
+
+     Grava Codex20.Avaliacao\Resultados\avaliacao-<data>.jsonl e .meta.json. Se for interrompida,
+     retome com --continuar <caminho-do-jsonl>.
+
+  4. Métricas (Hit@k, MRR, precisão/revocação/F1 das fontes, tempos e tokens; não chama a API):
+
+    dotnet run --project Codex20.Avaliacao -- metricas
+
+     Grava avaliacao-<data>.metricas.md ao lado do JSONL.
+
+  5. Julgamento manual às cegas das respostas com e sem RAG:
+
+    dotnet run --project Codex20.Avaliacao -- julgamento gerar
+
+     Preencha avaliacao-<data>.julgamento.csv no Excel (salvar como CSV UTF-8) sem abrir o arquivo
+     .julgamento.chave.csv, e depois:
+
+    dotnet run --project Codex20.Avaliacao -- julgamento resultado
+
+     Grava avaliacao-<data>.julgamento.md.
+
+Para montar um gabarito novo sem usar a própria busca do sistema:
+
+    dotnet run --project Codex20.Avaliacao -- pagina jogador 95
+
+    dotnet run --project Codex20.Avaliacao -- localizar "espaços de magia" --livro jogador
+
+Os resultados da avaliação usada no trabalho estão em Codex20.Avaliacao\Resultados\.
+
+
+---------------------------------------------------------------------------------------------------
+12. SOLUÇÃO DE PROBLEMAS
+---------------------------------------------------------------------------------------------------
+
+"Configure 'AzureOpenAI:...' via 'dotnet user-secrets set'" (ou AzureDocumentIntelligence,
+ou Consulta:ChaveAcesso)
+  -> Falta a chave indicada. Veja a etapa 4 e confira com "dotnet user-secrets list". Lembre que
+     a Ingestion tem secrets separados dos demais projetos.
+
+"Não encontrei a pasta Codex20.Ingestion"
+  -> O programa está rodando de fora do repositório (por exemplo, a pasta publish foi copiada para
+     outro lugar). Rode de dentro da pasta do repositório.
+
+"Arquivo não encontrado" no chunking
+  -> O Markdown não está em Codex20.Ingestion\Data\Markdown com o nome RESULTADO_<...>.md
+     (etapas 5.1 e 5.3).
+
+A Ingestion gravou a saída em outra pasta "Data"
+  -> Ela grava na pasta "Data" do diretório atual. Rode de dentro de Codex20.Ingestion (etapa 5.2).
+
+"O deployment '...' devolveu vetor de N dimensões, mas o vector store espera 3072"
+  -> O deployment de embedding não é o text-embedding-3-large. Troque o deployment ou ajuste
+     ArmazenamentoVetorialSqlite.Dimensoes e gere o banco de novo.
+
+Erro do modelo de chat mencionando "reasoning_effort"
+  -> O modelo não é de raciocínio. Remova o AzureOpenAI:EsforcoRaciocinio (etapa 4.2).
+
+Busca bm25/rrf indisponível ou sem resultados
+  -> O índice BM25 não foi montado. Veja a etapa 7.
+
+O App responde que a chave é inválida
+  -> A chave do link é diferente da Consulta:ChaveAcesso configurada na Api, ou a chave foi trocada
+     e a Api reiniciada.
+
+O App avisa que o limite foi atingido
+  -> Limite por minuto por IP (Consulta:LimitePorMinuto) ou limite diário (Consulta:LimiteDiario).
+     O diário zera quando a Api reinicia.
+
+O celular fica carregando e não abre o App
+  -> Use a versão publicada (etapa 10.1), não "dotnet run" nem a depuração do Visual Studio.
+
+"tailscale funnel" pede autorização ou não funciona
+  -> Ative MagicDNS e HTTPS Certificates no painel do Tailscale e aprove o Funnel pelo link que o
+     comando mostra (etapa 10.2).
